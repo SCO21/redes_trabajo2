@@ -1,0 +1,299 @@
+{
+  "id": "sample_python_ds",
+  "title": "Python para Ciencia de Datos",
+  "description": "Aprende Python desde cero con enfoque en análisis de datos, visualización y machine learning. Un viaje completo de 10 semanas para convertirte en un data scientist.",
+  "level": "principiante",
+  "language": "Python",
+  "goal": "data_science",
+  "total_weeks": 10,
+  "student_name": "Estudiante Demo",
+  "modules": [
+    {
+      "id": "mod_1",
+      "title": "Fundamentos de Python",
+      "description": "Las bases esenciales del lenguaje Python que todo data scientist necesita dominar",
+      "icon": "🐍",
+      "order": 1,
+      "units": [
+        {
+          "id": "mod_1_unit_1",
+          "title": "Variables, Tipos de Datos y Operadores",
+          "description": "Aprende a declarar variables, entender los tipos de datos fundamentales y usar operadores en Python",
+          "topics": ["Variables", "int/float/str/bool", "Operadores aritméticos", "f-strings", "type()"],
+          "estimated_minutes": 35,
+          "content": "## 🎯 ¿Por qué empezar por aquí?\n\nPython es el lenguaje número 1 en Ciencia de Datos, y las variables son su componente más fundamental. ¡Todo modelo de machine learning que algún día construyas empezará con estas bases!\n\n## 🔹 Variables en Python\n\nEn Python, declarar una variable es tan simple como escribir su nombre y asignarle un valor. No necesitas declarar el tipo — Python lo infiere automáticamente.\n\n```python\n# Declarar variables es así de simple\nnombre = \"Ana\"\nedades = 25\ntemperatura = 36.5\nes_estudiante = True\n\n# Mostrar valores\nprint(nombre)         # Ana\nprint(type(nombre))   # <class 'str'>\nprint(type(edades))   # <class 'int'>\n```\n\n## 🔹 Tipos de Datos Fundamentales\n\nPython tiene 4 tipos primitivos que usarás constantemente en análisis de datos:\n\n| Tipo | Ejemplo | Descripción |\n|------|---------|-------------|\n| `int` | `42` | Números enteros |\n| `float` | `3.14` | Números decimales |\n| `str` | `\"hola\"` | Texto |\n| `bool` | `True/False` | Verdadero/Falso |\n\n```python\n# Ejemplos prácticos con datos reales\npoblacion_colombia = 51_000_000    # int (los _ mejoran legibilidad)\npib_billones = 3.14                 # float\nciudad_capital = \"Bogotá\"           # str\nes_capital = True                   # bool\n\nprint(f\"Colombia tiene {poblacion_colombia:,} habitantes\")\n```\n\n## 🔹 Operadores Aritméticos\n\n```python\n# Los operadores básicos de Python\na = 10\nb = 3\n\nprint(a + b)    # 13  — suma\nprint(a - b)    # 7   — resta  \nprint(a * b)    # 30  — multiplicación\nprint(a / b)    # 3.333... — división (siempre float)\nprint(a // b)   # 3   — división entera\nprint(a % b)    # 1   — módulo (residuo)\nprint(a ** b)   # 1000 — potencia\n```\n\n## 🔹 f-Strings: Tu Mejor Amigo\n\n```python\n# f-strings hacen el formateo de texto súper limpio\nnombre = \"Carlos\"\nnota = 8.75\nmateria = \"Estadística\"\n\n# Forma antigua (evitar)\nprint(\"El estudiante \" + nombre + \" obtuvo \" + str(nota))\n\n# Con f-string (¡así se hace!)\nprint(f\"El estudiante {nombre} obtuvo {nota:.1f} en {materia}\")\n# Salida: El estudiante Carlos obtuvo 8.8 en Estadística\n\n# También puedes hacer operaciones dentro de {}\nventas = 15000\nimpuesto = 0.19\nprint(f\"Total con IVA: ${ventas * (1 + impuesto):,.0f}\")\n```\n\n## 💡 Puntos Clave\n\n- En Python **no necesitas declarar el tipo** de una variable, se infiere automáticamente\n- Las variables son **case-sensitive**: `nombre` ≠ `Nombre` ≠ `NOMBRE`\n- Usa **snake_case** para nombres de variables: `mi_variable`, no `miVariable`\n- `//` es división entera, `/` siempre retorna float\n- Los **f-strings** (f\"...\") son la forma moderna y preferida de formatear texto\n- `type()` te dice el tipo de cualquier variable\n\n## 🎯 Practica Ahora\n\n**Ejercicio 1:** Crea variables para almacenar: tu nombre, tu edad, tu altura en metros, y si estudias actualmente. Imprime un resumen usando f-strings.\n\n**Ejercicio 2:** Calcula cuántos segundos hay en un año. Pista: `segundos = 365 * 24 * 60 * 60`\n\n---\n\n🌟 **¡Lo lograste!** Ya conoces los bloques de construcción de Python. En la próxima unidad verás cómo controlar el flujo de tu programa con condiciones y bucles. ¡Sigue adelante, cada concepto que domines te acerca más a tu primer modelo de machine learning!",
+          "quiz": {
+            "questions": [
+              {
+                "id": 1,
+                "type": "multiple_choice",
+                "question": "¿Qué tipo de dato retorna la expresión `10 / 3` en Python?",
+                "options": ["int", "float", "str", "double"],
+                "correct": 1,
+                "explanation": "En Python 3, la división `/` siempre retorna un `float`, incluso si el resultado es un número entero. Para obtener un `int`, debes usar la división entera `//`."
+              },
+              {
+                "id": 2,
+                "type": "multiple_choice",
+                "question": "¿Cuál es la forma correcta de crear una variable con el texto 'Hola Mundo' en Python?",
+                "options": ["string saludo = 'Hola Mundo'", "var saludo = 'Hola Mundo'", "saludo = 'Hola Mundo'", "declare saludo 'Hola Mundo'"],
+                "correct": 2,
+                "explanation": "Python usa tipado dinámico: simplemente escribes el nombre de la variable, el signo `=` y el valor. No necesitas declarar el tipo ni usar palabras clave como `var` o `string`."
+              },
+              {
+                "id": 3,
+                "type": "true_false",
+                "question": "En Python, las variables `edad`, `Edad` y `EDAD` son exactamente la misma variable.",
+                "options": ["Verdadero", "Falso"],
+                "correct": 1,
+                "explanation": "Falso. Python es case-sensitive (distingue mayúsculas de minúsculas), por lo que `edad`, `Edad` y `EDAD` son tres variables completamente diferentes."
+              },
+              {
+                "id": 4,
+                "type": "multiple_choice",
+                "question": "¿Qué imprime el siguiente código? `x = 7; print(x % 3)`",
+                "options": ["2.33", "2", "1", "3"],
+                "correct": 2,
+                "explanation": "El operador `%` es el módulo (residuo de la división). 7 dividido entre 3 es 2 con residuo 1, por lo tanto `7 % 3 = 1`."
+              },
+              {
+                "id": 5,
+                "type": "multiple_choice",
+                "question": "¿Cuál es la sintaxis correcta de un f-string para imprimir 'Mi nota es 9.5'?",
+                "options": ["print('Mi nota es ' + nota)", "print(f'Mi nota es {nota}')", "print('Mi nota es %s' % nota)", "print(format('Mi nota es', nota))"],
+                "correct": 1,
+                "explanation": "Los f-strings se crean anteponiendo `f` antes de las comillas y usando `{}` para insertar variables. Son la forma moderna y más legible de formatear strings en Python."
+              }
+            ]
+          },
+          "completed": false,
+          "score": null
+        },
+        {
+          "id": "mod_1_unit_2",
+          "title": "Estructuras de Control: if/else y bucles",
+          "description": "Aprende a tomar decisiones y repetir operaciones con if/elif/else, for y while",
+          "topics": ["if / elif / else", "Operadores de comparación", "Bucle for", "Bucle while", "range()", "break / continue"],
+          "estimated_minutes": 40,
+          "content": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        },
+        {
+          "id": "mod_1_unit_3",
+          "title": "Funciones y Modularidad",
+          "description": "Crea bloques de código reutilizables con funciones, parámetros y valores de retorno",
+          "topics": ["def", "Parámetros y argumentos", "return", "Funciones lambda", "Docstrings", "Scope"],
+          "estimated_minutes": 45,
+          "content": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        },
+        {
+          "id": "mod_1_unit_4",
+          "title": "Colecciones: Listas, Tuplas y Diccionarios",
+          "description": "Maneja colecciones de datos con las estructuras más utilizadas en ciencia de datos",
+          "topics": ["Listas", "Slicing", "Métodos de lista", "Tuplas", "Diccionarios", "List comprehensions"],
+          "estimated_minutes": 50,
+          "content": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        }
+      ]
+    },
+    {
+      "id": "mod_2",
+      "title": "NumPy y Pandas: El Corazón del Data Science",
+      "description": "Las dos librerías fundamentales para manipulación y análisis de datos numéricos",
+      "icon": "🔢",
+      "order": 2,
+      "units": [
+        {
+          "id": "mod_2_unit_1",
+          "title": "Arrays con NumPy",
+          "description": "Computación numérica eficiente con arrays multidimensionales",
+          "topics": ["np.array", "Operaciones vectorizadas", "Broadcasting", "Indexado y slicing", "Funciones matemáticas", "np.random"],
+          "estimated_minutes": 45,
+          "content": "## 🚀 ¿Por qué NumPy?\n\nNumPy (Numerical Python) es la base de todo el ecosistema científico de Python. Es hasta **50 veces más rápido** que las listas normales para operaciones numéricas. Matplotlib, Pandas y Scikit-learn están todos construidos sobre NumPy.\n\n## 🔹 Creando Arrays\n\n```python\nimport numpy as np\n\n# Desde una lista\nnotas = np.array([8.5, 9.0, 7.5, 8.0, 9.5])\nprint(notas)           # [8.5 9.  7.5 8.  9.5]\nprint(notas.dtype)     # float64\nprint(notas.shape)     # (5,) — vector de 5 elementos\n\n# Arrays especiales\nceros   = np.zeros(5)             # [0. 0. 0. 0. 0.]\nunos    = np.ones((3, 3))         # matriz 3x3 de unos\nrango   = np.arange(0, 10, 2)    # [0 2 4 6 8]\nlineal  = np.linspace(0, 1, 5)   # [0. 0.25 0.5 0.75 1.]\n```\n\n## 🔹 Operaciones Vectorizadas\n\nLa magia de NumPy: operas sobre todos los elementos **sin bucles**.\n\n```python\nprecios  = np.array([100, 200, 150, 300, 250])\niva      = 0.19\n\n# Sin NumPy (lento y verboso)\nprecios_iva = [p * (1 + iva) for p in precios]\n\n# Con NumPy (rápido y elegante)\nprecios_iva = precios * (1 + iva)\nprint(precios_iva)  # [119.  238.  178.5 357.  297.5]\n\n# Estadísticas básicas instantáneas\nprint(f\"Media:   {precios.mean():.1f}\")\nprint(f\"Máximo:  {precios.max()}\")\nprint(f\"Mínimo:  {precios.min()}\")\nprint(f\"Desv. estándar: {precios.std():.1f}\")\n```\n\n## 🔹 Indexado y Slicing\n\n```python\nmatriz = np.array([[1, 2, 3],\n                   [4, 5, 6],\n                   [7, 8, 9]])\n\nprint(matriz[0])         # [1 2 3] — primera fila\nprint(matriz[:, 1])      # [2 5 8] — segunda columna\nprint(matriz[1:, 1:])    # submatriz [[5 6],[8 9]]\n\n# Indexado booleano (muy útil en data science)\nnotas = np.array([8.5, 4.0, 9.0, 6.5, 3.5])\naprobados = notas[notas >= 6.0]\nprint(aprobados)  # [8.5 9.  6.5]\n```\n\n## 🔹 Broadcasting\n\n```python\n# Broadcasting: operaciones entre arrays de diferente tamaño\nmatriz = np.array([[1, 2, 3],\n                   [4, 5, 6]])\nvector = np.array([10, 20, 30])\n\n# Se 'expande' el vector para operar con cada fila\nresult = matriz + vector\n# [[11 22 33]\n#  [14 25 36]]\nprint(result)\n```\n\n## 💡 Puntos Clave\n\n- NumPy usa **arrays homogéneos** (todos el mismo tipo) → mucho más eficiente que listas\n- Las operaciones son **vectorizadas**: aplican a todos los elementos sin bucles explícitos\n- `shape` te dice las dimensiones: `(filas, columnas)` para matrices 2D\n- El **indexado booleano** es fundamental para filtrar datos en data science\n- `np.random` genera datos aleatorios para simulaciones y pruebas\n- `axis=0` opera por columnas, `axis=1` por filas\n\n## 🎯 Practica Ahora\n\n**Ejercicio:** Crea un array con 100 números aleatorios entre 0 y 100. Calcula la media, desviación estándar, y cuenta cuántos son mayores que 70.\n\n---\n\n🌟 NumPy es el cimiento. Con esto dominado, Pandas se vuelve natural. ¡En la siguiente unidad darás el salto al análisis de datos tabular!",
+          "quiz": {
+            "questions": [
+              {
+                "id": 1,
+                "type": "multiple_choice",
+                "question": "¿Qué hace `np.arange(1, 10, 2)`?",
+                "options": ["Crea el array [1,2,3,...,10]", "Crea el array [1,3,5,7,9]", "Crea el array [1,2,4,8]", "Genera un error porque el paso debe ser entero"],
+                "correct": 1,
+                "explanation": "`np.arange(start, stop, step)` crea un array desde 1 hasta (sin incluir) 10, con paso 2. Resultado: [1, 3, 5, 7, 9]."
+              },
+              {
+                "id": 2,
+                "type": "multiple_choice",
+                "question": "Si `a = np.array([1,2,3])` y `b = np.array([4,5,6])`, ¿qué hace `a * b`?",
+                "options": ["Producto matricial (dot product)", "Concatena los dos arrays", "Multiplica elemento a elemento: [4,10,18]", "Genera un error"],
+                "correct": 2,
+                "explanation": "En NumPy, `*` entre arrays hace multiplicación elemento a elemento (element-wise). Para producto matricial se usa `np.dot(a,b)` o `a @ b`."
+              },
+              {
+                "id": 3,
+                "type": "true_false",
+                "question": "En NumPy, todos los elementos de un array deben ser del mismo tipo de dato.",
+                "options": ["Verdadero", "Falso"],
+                "correct": 0,
+                "explanation": "Verdadero. Los arrays de NumPy son homogéneos (todos del mismo dtype), a diferencia de las listas de Python que pueden mezclar tipos. Esta homogeneidad es lo que los hace tan eficientes."
+              },
+              {
+                "id": 4,
+                "type": "multiple_choice",
+                "question": "Dado `m = np.ones((3,4))`, ¿cuál es `m.shape`?",
+                "options": ["(4, 3)", "(3, 4)", "(12,)", "(3, 4, 1)"],
+                "correct": 1,
+                "explanation": "`np.ones((3,4))` crea una matriz de 3 filas y 4 columnas llena de unos. `shape` retorna la tupla `(3, 4)` indicando (filas, columnas)."
+              },
+              {
+                "id": 5,
+                "type": "multiple_choice",
+                "question": "¿Qué retorna `np.array([5,2,8,1,9])[np.array([5,2,8,1,9]) > 5]`?",
+                "options": ["[5,8,9]", "[8,9]", "[8,1,9]", "[True,False,True,False,True]"],
+                "correct": 1,
+                "explanation": "El indexado booleano con `> 5` filtra solo los elementos estrictamente mayores que 5. De los valores [5,2,8,1,9], solo 8 y 9 son mayores que 5."
+              }
+            ]
+          },
+          "completed": false,
+          "score": null
+        },
+        {
+          "id": "mod_2_unit_2",
+          "title": "DataFrames con Pandas",
+          "description": "El DataFrame de Pandas es la estructura más importante en ciencia de datos",
+          "topics": ["pd.DataFrame", "pd.read_csv", "Selección de columnas", "iloc y loc", "Filtrado", "groupby"],
+          "estimated_minutes": 55,
+          "content": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        },
+        {
+          "id": "mod_2_unit_3",
+          "title": "Limpieza y Preparación de Datos",
+          "description": "Transforma datos sucios en datasets listos para el modelado",
+          "topics": ["Valores nulos", "dropna / fillna", "Tipos de datos", "Outliers", "Normalización", "Codificación de categorías"],
+          "estimated_minutes": 50,
+          "content": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        },
+        {
+          "id": "mod_2_unit_4",
+          "title": "Análisis Exploratorio de Datos (EDA)",
+          "description": "Descubre patrones y relaciones ocultas en tus datos",
+          "topics": ["describe()", "Correlaciones", "Distribuciones", "Detección de outliers", "Preguntas exploratorias"],
+          "estimated_minutes": 45,
+          "content": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        }
+      ]
+    },
+    {
+      "id": "mod_3",
+      "title": "Visualización de Datos",
+      "description": "Comunica tus hallazgos con visualizaciones impactantes y claras",
+      "icon": "📊",
+      "order": 3,
+      "units": [
+        {
+          "id": "mod_3_unit_1",
+          "title": "Matplotlib: La Base de la Visualización",
+          "description": "Crea gráficas básicas de línea, barras, histogramas y diagramas de dispersión",
+          "topics": ["plt.plot", "plt.bar", "plt.scatter", "plt.hist", "Títulos y etiquetas", "Subplots"],
+          "estimated_minutes": 40,
+          "content": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        },
+        {
+          "id": "mod_3_unit_2",
+          "title": "Seaborn para Análisis Estadístico",
+          "description": "Visualizaciones estadísticas elegantes con una sola línea de código",
+          "topics": ["sns.heatmap", "sns.pairplot", "Distribuciones", "Boxplots", "Regresión visual"],
+          "estimated_minutes": 40,
+          "content": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        },
+        {
+          "id": "mod_3_unit_3",
+          "title": "Visualizaciones Interactivas con Plotly",
+          "description": "Gráficas interactivas profesionales para presentaciones y dashboards",
+          "topics": ["plotly.express", "Gráficas interactivas", "Mapas", "Dashboards básicos"],
+          "estimated_minutes": 35,
+          "content": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        }
+      ]
+    },
+    {
+      "id": "mod_4",
+      "title": "Machine Learning con Scikit-learn",
+      "description": "Construye tus primeros modelos predictivos con la librería más popular de ML",
+      "icon": "🤖",
+      "order": 4,
+      "units": [
+        {
+          "id": "mod_4_unit_1",
+          "title": "Introducción al Machine Learning",
+          "description": "Conceptos fundamentales: supervisado vs no supervisado, overfitting, train/test split",
+          "topics": ["Tipos de ML", "Features y targets", "Train/test split", "Overfitting", "Cross-validation"],
+          "estimated_minutes": 45,
+          "content": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        },
+        {
+          "id": "mod_4_unit_2",
+          "title": "Regresión Lineal y Logística",
+          "description": "Los modelos más interpretables para predicción numérica y clasificación binaria",
+          "topics": ["LinearRegression", "LogisticRegression", "MSE y R²", "Regularización L1/L2"],
+          "estimated_minutes": 50,
+          "content": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        },
+        {
+          "id": "mod_4_unit_3",
+          "title": "Árboles de Decisión y Random Forest",
+          "description": "Modelos poderosos basados en reglas que funcionan con datos tabulares",
+          "topics": ["DecisionTreeClassifier", "RandomForestClassifier", "Feature importance", "Hiperparámetros"],
+          "estimated_minutes": 55,
+          "content": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        },
+        {
+          "id": "mod_4_unit_4",
+          "title": "Evaluación y Mejora de Modelos",
+          "description": "Mide la calidad de tus modelos y mejóralos sistemáticamente",
+          "topics": ["Accuracy, Precision, Recall", "Matriz de confusión", "GridSearchCV", "Pipeline"],
+          "estimated_minutes": 50,
+          "content": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        }
+      ]
+    }
+  ]
+}

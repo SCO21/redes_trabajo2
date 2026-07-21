@@ -1,0 +1,308 @@
+{% extends "base.html" %}
+{% block title %}Inicio — Crea tu curso personalizado{% endblock %}
+
+{% block content %}
+<div class="container">
+
+  <!-- ── Hero ──────────────────────────────────────────────── -->
+  <section class="hero animate-in">
+    <div class="hero-badge">✨ Powered by Gemini AI</div>
+    <h1 class="hero-title">Tu mentor de programación<br/><span class="gradient-text">inteligente y personalizado</span></h1>
+    <p class="hero-subtitle">
+      Cuéntame quién eres y qué quieres aprender. Crearé un curso a tu medida,
+      con contenido generado en tiempo real y evaluaciones adaptativas.
+    </p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">∞</span><span class="stat-lbl">Cursos posibles</span></div>
+      <div class="stat"><span class="stat-num">5</span><span class="stat-lbl">Rutas de aprendizaje</span></div>
+      <div class="stat"><span class="stat-num">AI</span><span class="stat-lbl">Contenido adaptativo</span></div>
+    </div>
+  </section>
+
+  <!-- ── API Status banner ─────────────────────────────────── -->
+  {% if not llm_available %}
+  <div class="alert-banner warning animate-in delay-1">
+    <span>⚠️</span>
+    <div>
+      <strong>Modo Demo activo:</strong> {{ llm_error }}<br/>
+      <small>Puedes explorar los <a href="/samples">cursos de muestra</a> sin necesidad de API key.</small>
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- ── Curso actual (si existe) ───────────────────────────── -->
+  {% if current_course %}
+  <div class="card animate-in delay-1" style="border-left:3px solid var(--accent-cyan);margin-bottom:1.5rem;">
+    <div class="flex-between">
+      <div>
+        <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:0.3rem;">📖 Curso en progreso</div>
+        <h3 style="color:var(--accent-cyan);margin:0;">{{ current_course.title }}</h3>
+        <p style="color:var(--text-secondary);font-size:0.85rem;margin:0.3rem 0 0;">
+          {{ current_course.language }} · {{ current_course.level }}
+        </p>
+      </div>
+      <a href="/course/{{ current_course.id }}" class="btn btn-primary">Continuar →</a>
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- ── Formulario de onboarding ──────────────────────────── -->
+  <div class="grid-onboard animate-in delay-2">
+
+    <div class="card" id="formCard">
+      <h2 style="margin-bottom:0.3rem;">🎯 Diseña tu curso</h2>
+      <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:1.5rem;">
+        Cuéntame sobre ti y el agente creará tu ruta personalizada.
+      </p>
+
+      <!-- Paso 1: Nombre -->
+      <div class="form-group">
+        <label for="inputName">¿Cómo te llamas?</label>
+        <input type="text" id="inputName" placeholder="Tu nombre aquí..." maxlength="60"/>
+      </div>
+
+      <!-- Paso 2: Objetivo -->
+      <div class="form-group">
+        <label>¿Qué quieres aprender?</label>
+        <div class="goal-grid" id="goalGrid">
+          <button class="goal-btn active" data-goal="data_science">
+            <span class="goal-icon">📊</span>
+            <span class="goal-name">Ciencia de Datos</span>
+            <span class="goal-lang">Python · Pandas · ML</span>
+          </button>
+          <button class="goal-btn" data-goal="frontend">
+            <span class="goal-icon">🎨</span>
+            <span class="goal-name">Frontend</span>
+            <span class="goal-lang">HTML · CSS · React</span>
+          </button>
+          <button class="goal-btn" data-goal="backend">
+            <span class="goal-icon">⚙️</span>
+            <span class="goal-name">Backend</span>
+            <span class="goal-lang">Node · Python · APIs</span>
+          </button>
+          <button class="goal-btn" data-goal="fullstack">
+            <span class="goal-icon">🚀</span>
+            <span class="goal-name">Full Stack</span>
+            <span class="goal-lang">Frontend + Backend</span>
+          </button>
+          <button class="goal-btn" data-goal="mobile">
+            <span class="goal-icon">📱</span>
+            <span class="goal-name">Mobile</span>
+            <span class="goal-lang">React Native · Flutter</span>
+          </button>
+          <button class="goal-btn" data-goal="automation">
+            <span class="goal-icon">🤖</span>
+            <span class="goal-name">Automatización</span>
+            <span class="goal-lang">Python · Scripting</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Paso 3: Experiencia -->
+      <div class="form-group">
+        <label for="inputBackground">¿Qué sabes de programación?</label>
+        <textarea id="inputBackground" rows="3"
+          placeholder="Ejemplo: 'Nunca he programado' / 'Sé HTML y CSS básico' / 'Trabajo con Excel y quiero aprender Python'..."></textarea>
+      </div>
+
+      <!-- Paso 4: Lenguaje (opcional) -->
+      <div class="form-group">
+        <label for="inputLang">Lenguaje preferido <span style="color:var(--text-muted);">(opcional)</span></label>
+        <select id="inputLang">
+          <option value="">🤖 Déjame elegir el mejor</option>
+          <option value="Python">🐍 Python</option>
+          <option value="JavaScript">🌐 JavaScript</option>
+          <option value="Java">☕ Java</option>
+          <option value="TypeScript">💙 TypeScript</option>
+          <option value="Kotlin">🟣 Kotlin</option>
+          <option value="Swift">🍎 Swift</option>
+        </select>
+      </div>
+
+      <button class="btn btn-primary btn-full btn-lg" id="btnGenerate"
+              onclick="startAssessment()" {% if not llm_available %}disabled{% endif %}>
+        ✨ Crear mi curso personalizado
+      </button>
+
+      {% if not llm_available %}
+      <div style="text-align:center;margin-top:0.75rem;">
+        <a href="/samples" class="btn btn-secondary btn-full">
+          📚 Explorar cursos de muestra →
+        </a>
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- Panel de resultados de evaluación -->
+    <div id="assessPanel" class="hidden">
+      <div class="card" id="assessResult">
+        <div class="assess-loading hidden" id="assessLoading">
+          <div class="spinner-lg"></div>
+          <p id="loadingMsg">Evaluando tu perfil...</p>
+        </div>
+        <div id="assessContent" class="hidden">
+          <div class="assess-header">
+            <div class="level-badge" id="levelBadge"></div>
+            <h3 id="assessTitle">Tu perfil de aprendizaje</h3>
+          </div>
+          <div class="welcome-msg" id="welcomeMsg"></div>
+          <div class="assess-details" id="assessDetails"></div>
+          <hr class="divider"/>
+          <div class="assess-loading hidden" id="courseLoading">
+            <div class="spinner-lg"></div>
+            <p>Diseñando tu curso personalizado...</p>
+          </div>
+          <button class="btn btn-success btn-full btn-lg" id="btnCreateCourse"
+                  onclick="createCourse()">
+            🚀 Generar mi curso →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Cómo funciona ─────────────────────────────────────── -->
+  <section class="how-it-works animate-in delay-3">
+    <h2 class="section-title">¿Cómo funciona?</h2>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="step-icon">🧠</div>
+        <h4>Evaluación Inteligente</h4>
+        <p>El agente analiza tu perfil y objetivos para determinar el nivel y lenguaje ideal para ti.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="step-icon">📐</div>
+        <h4>Curso Personalizado</h4>
+        <p>Se genera una estructura de módulos y unidades adaptada exactamente a lo que necesitas aprender.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="step-icon">📖</div>
+        <h4>Contenido Bajo Demanda</h4>
+        <p>El contenido de cada unidad se genera cuando lo necesitas, siempre fresco y actualizado.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <div class="step-icon">🎯</div>
+        <h4>Evaluación Adaptativa</h4>
+        <p>Quizzes personalizados al finalizar cada unidad con feedback inmediato y motivador.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let assessmentData = null;
+let selectedGoal = 'data_science';
+
+// Goal buttons
+document.querySelectorAll('.goal-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.goal-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedGoal = btn.dataset.goal;
+  });
+});
+
+async function startAssessment() {
+  const name = document.getElementById('inputName').value.trim();
+  const background = document.getElementById('inputBackground').value.trim();
+  const langPref = document.getElementById('inputLang').value;
+
+  if (!name) { showToast('Por favor ingresa tu nombre 👋', 'warning'); return; }
+
+  const btn = document.getElementById('btnGenerate');
+  setLoading(btn, true, '⏳ Evaluando tu perfil...');
+
+  // Mostrar panel de resultado
+  document.getElementById('assessPanel').classList.remove('hidden');
+  document.getElementById('assessLoading').classList.remove('hidden');
+  document.getElementById('assessContent').classList.add('hidden');
+  document.getElementById('loadingMsg').textContent = '🧠 Analizando tu perfil con IA...';
+
+  try {
+    const res = await fetch('/api/assess', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, background, goal: selectedGoal, language_preference: langPref })
+    });
+    const data = await res.json();
+    if (data.error) { showToast(data.error, 'error'); return; }
+
+    assessmentData = { ...data, name, goal: selectedGoal };
+    renderAssessment(data);
+    showToast('✅ Perfil evaluado correctamente', 'success');
+  } catch(e) {
+    showToast('Error conectando con el servidor. Verifica tu API key.', 'error');
+  } finally {
+    setLoading(btn, false, '✨ Crear mi curso personalizado');
+    document.getElementById('assessLoading').classList.add('hidden');
+  }
+}
+
+function renderAssessment(data) {
+  const levelEmoji = { principiante: '🌱', intermedio: '⚡', avanzado: '🏆' };
+  const levelColor = { principiante: '#39d98a', intermedio: '#4f7fe8', avanzado: '#c59b27' };
+  const lvl = data.level || 'principiante';
+
+  document.getElementById('levelBadge').innerHTML =
+    `<span style="background:${levelColor[lvl]}22;color:${levelColor[lvl]};border:1px solid ${levelColor[lvl]}44;
+     padding:0.3rem 1rem;border-radius:2rem;font-size:0.85rem;font-weight:600;">
+      ${levelEmoji[lvl]} ${lvl.charAt(0).toUpperCase() + lvl.slice(1)}
+    </span>`;
+
+  document.getElementById('welcomeMsg').innerHTML =
+    `<p style="font-size:1rem;line-height:1.7;color:var(--text-secondary);">${data.welcome_message || ''}</p>`;
+
+  const focusHtml = (data.focus_areas || []).map(f =>
+    `<span class="tag">${f}</span>`).join('');
+  document.getElementById('assessDetails').innerHTML = `
+    <div class="detail-grid">
+      <div class="detail-item">
+        <span class="detail-lbl">Lenguaje recomendado</span>
+        <span class="detail-val">💻 ${data.recommended_language || 'Python'}</span>
+      </div>
+      <div class="detail-item">
+        <span class="detail-lbl">Duración estimada</span>
+        <span class="detail-val">📅 ${data.estimated_weeks || 8} semanas</span>
+      </div>
+    </div>
+    <div style="margin-top:0.75rem;">
+      <span class="detail-lbl">Áreas de enfoque:</span>
+      <div class="tags-row" style="margin-top:0.4rem;">${focusHtml}</div>
+    </div>
+    ${data.reasoning ? `<p style="font-size:0.8rem;color:var(--text-muted);margin-top:0.75rem;font-style:italic;">${data.reasoning}</p>` : ''}
+  `;
+
+  document.getElementById('assessContent').classList.remove('hidden');
+}
+
+async function createCourse() {
+  if (!assessmentData) return;
+  const btn = document.getElementById('btnCreateCourse');
+  setLoading(btn, true, '⏳ Generando curso...');
+  document.getElementById('courseLoading').classList.remove('hidden');
+
+  try {
+    const res = await fetch('/api/generate_course', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(assessmentData)
+    });
+    const data = await res.json();
+    if (data.error) { showToast(data.error, 'error'); return; }
+    showToast('🎉 ¡Curso creado!', 'success');
+    setTimeout(() => { window.location.href = `/course/${data.course_id}`; }, 600);
+  } catch(e) {
+    showToast('Error generando el curso', 'error');
+    setLoading(btn, false, '🚀 Generar mi curso →');
+    document.getElementById('courseLoading').classList.add('hidden');
+  }
+}
+</script>
+{% endblock %}

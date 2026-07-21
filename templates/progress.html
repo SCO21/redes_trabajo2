@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block title %}Mi Progreso{% endblock %}
+
+{% block content %}
+<div class="container">
+
+  <div class="page-header animate-in">
+    <div class="breadcrumb"><a href="/">Inicio</a> › <span>Mi Progreso</span></div>
+    <h1 class="page-title">📊 Mi Panel de Progreso</h1>
+    <p class="page-subtitle">Tu historial de aprendizaje y logros desbloqueados</p>
+  </div>
+
+  <!-- ── Perfil del estudiante ─────────────────────────────── -->
+  <div class="grid-2 animate-in delay-1" style="align-items:start;margin-bottom:1.5rem;">
+
+    <div class="card profile-card">
+      <div class="profile-avatar">{{ student.name[0] | upper if student.name else '?' }}</div>
+      <div class="profile-info">
+        <h2>{{ student.name or 'Estudiante' }}</h2>
+        <div class="profile-tags">
+          <span class="badge badge-{{ student.level }}">{{ student.level | capitalize }}</span>
+          <span class="badge badge-lang">{{ student.language }}</span>
+        </div>
+      </div>
+      <div class="xp-display">
+        <div class="xp-val" data-xp="{{ stats.xp }}">{{ stats.xp }}</div>
+        <div class="xp-lbl">XP Total</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:1rem;">📈 Estadísticas</h3>
+      <div class="stats-quad">
+        <div class="sq-item">
+          <div class="sq-val" style="color:var(--neon-cyan);">{{ stats.completed_units }}</div>
+          <div class="sq-lbl">Unidades completadas</div>
+        </div>
+        <div class="sq-item">
+          <div class="sq-val" style="color:var(--neon-purple);">{{ stats.quizzes_taken }}</div>
+          <div class="sq-lbl">Quizzes tomados</div>
+        </div>
+        <div class="sq-item">
+          <div class="sq-val" style="color:var(--neon-green);">{{ stats.avg_quiz_pct }}%</div>
+          <div class="sq-lbl">Promedio en quizzes</div>
+        </div>
+        <div class="sq-item">
+          <div class="sq-val" style="color:var(--neon-yellow);">{{ stats.badges | length }}</div>
+          <div class="sq-lbl">Badges ganados</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Badges ─────────────────────────────────────────────── -->
+  {% if stats.badges %}
+  <div class="card animate-in delay-2" style="margin-bottom:1.5rem;">
+    <h3 style="margin-bottom:1rem;">🏅 Logros desbloqueados</h3>
+    <div class="badges-grid">
+      {% for b in stats.badges %}
+      <div class="badge-card">
+        <div class="badge-icon">{{ b.icon }}</div>
+        <div class="badge-name">{{ b.name }}</div>
+        <div class="badge-desc">{{ b.desc }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- ── Curso actual ───────────────────────────────────────── -->
+  {% if course %}
+  <div class="card animate-in delay-2">
+    <div class="flex-between mb-2">
+      <h3>📖 Curso actual: {{ course.title }}</h3>
+      <a href="/course/{{ course.id }}" class="btn btn-primary">Continuar →</a>
+    </div>
+
+    <!-- Progress bar del curso -->
+    <div class="progress-section" style="margin-bottom:1.5rem;">
+      <div class="progress-info">
+        <span>Progreso: {{ c_stats.pct }}%</span>
+        <span>{{ c_stats.completed }}/{{ c_stats.total_units }} unidades</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" data-width="{{ c_stats.pct }}%" style="width:0%"></div>
+      </div>
+    </div>
+
+    <!-- Unidades por módulo -->
+    {% for mod in course.modules %}
+    <div style="margin-bottom:1.5rem;">
+      <div class="mod-mini-header">{{ mod.icon or '📚' }} {{ mod.title }}</div>
+      <div class="units-mini-grid">
+        {% for unit in mod.units %}
+        <a href="/course/{{ course.id }}/unit/{{ unit.id }}" class="unit-mini {% if unit._completed %}done{% endif %}">
+          <div class="um-status">{% if unit._completed %}✓{% else %}○{% endif %}</div>
+          <div class="um-title">{{ unit.title }}</div>
+          {% if unit._score %}
+          <div class="um-score {% if unit._score.pct >= 80 %}score-high{% elif unit._score.pct >= 60 %}score-mid{% else %}score-low{% endif %}">
+            {{ unit._score.pct }}%
+          </div>
+          {% endif %}
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  {% else %}
+  <div class="card" style="text-align:center;padding:3rem;">
+    <div style="font-size:3rem;margin-bottom:1rem;">📚</div>
+    <h3>Aún no tienes un curso activo</h3>
+    <p style="color:var(--text-muted);margin-bottom:1.5rem;">Crea tu curso personalizado o explora los demos disponibles.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a href="/" class="btn btn-primary">✨ Crear mi curso</a>
+      <a href="/samples" class="btn btn-secondary">📚 Ver demos</a>
+    </div>
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}

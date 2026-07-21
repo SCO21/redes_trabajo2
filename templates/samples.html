@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Cursos de Muestra{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="page-header animate-in">
+    <div class="breadcrumb"><a href="/">Inicio</a> › <span>Cursos de Muestra</span></div>
+    <h1 class="page-title">📚 Cursos de Muestra</h1>
+    <p class="page-subtitle">Explora cursos pregenerados sin necesidad de API key</p>
+  </div>
+
+  <div class="samples-grid animate-in delay-1">
+    {% for s in samples %}
+    <div class="card sample-card">
+      <div class="sample-header">
+        <div class="sample-lang-icon">
+          {% if 'Python' in s.language %}🐍{% elif 'JavaScript' in s.language %}🌐{% elif 'Java' == s.language %}☕{% else %}💻{% endif %}
+        </div>
+        <div>
+          <div class="sample-badges">
+            <span class="badge badge-{{ s.level }}">{{ s.level | capitalize }}</span>
+            <span class="badge badge-lang">{{ s.language }}</span>
+          </div>
+          <h3 class="sample-title">{{ s.title }}</h3>
+        </div>
+      </div>
+      <p class="sample-desc">{{ s.description }}</p>
+      <div style="font-size:0.82rem;color:var(--text-muted);margin-bottom:1rem;">
+        📦 {{ s.total_units }} unidades · Con contenido pregenerado
+      </div>
+      <a href="/load_sample/{{ s.file }}" class="btn btn-primary btn-full">
+        Cargar este curso →
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="card animate-in delay-2" style="text-align:center;margin-top:2rem;padding:2rem;">
+    <h3>¿Quieres un curso personalizado?</h3>
+    <p style="color:var(--text-muted);margin-bottom:1rem;">Configura tu API key de Gemini y crea un curso adaptado exactamente a ti.</p>
+    <a href="/" class="btn btn-primary">✨ Crear mi curso personalizado →</a>
+  </div>
+</div>
+{% endblock %}

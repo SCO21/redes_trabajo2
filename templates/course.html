@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% block title %}{{ course.title }}{% endblock %}
+
+{% block content %}
+<div class="container">
+
+  <!-- ── Header del Curso ──────────────────────────────────── -->
+  <div class="course-header animate-in">
+    <div class="breadcrumb"><a href="/">Inicio</a> › <span>Curso</span></div>
+    <div class="flex-between" style="flex-wrap:wrap;gap:1rem;">
+      <div>
+        <div class="course-badges">
+          <span class="badge badge-{{ course.level }}">{{ course.level | capitalize }}</span>
+          <span class="badge badge-lang">💻 {{ course.language }}</span>
+          <span class="badge badge-default">📦 {{ course.modules | length }} módulos</span>
+          <span class="badge badge-default">📝 {{ stats.total_units }} unidades</span>
+        </div>
+        <h1 class="page-title">{{ course.title }}</h1>
+        <p class="page-subtitle">{{ course.description }}</p>
+      </div>
+    </div>
+
+    <!-- Progress bar -->
+    <div class="progress-section">
+      <div class="progress-info">
+        <span>Progreso general</span>
+        <span class="progress-pct">{{ stats.pct }}% completado ({{ stats.completed }}/{{ stats.total_units }} unidades)</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" data-width="{{ stats.pct }}%" style="width:0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Módulos y Unidades ─────────────────────────────────── -->
+  <div class="modules-grid animate-in delay-1">
+    {% for mod in course.modules %}
+    <div class="module-card">
+      <div class="module-header" onclick="toggleModule('mod{{ loop.index }}')">
+        <div class="module-title-wrap">
+          <span class="module-icon">{{ mod.icon or '📚' }}</span>
+          <div>
+            <div class="module-num">Módulo {{ loop.index }}</div>
+            <h3 class="module-title">{{ mod.title }}</h3>
+            <p class="module-desc">{{ mod.description }}</p>
+          </div>
+        </div>
+        <div class="module-meta">
+          {% set mod_done = namespace(n=0) %}
+          {% for u in mod.units %}{% if u._completed %}{% set mod_done.n = mod_done.n + 1 %}{% endif %}{% endfor %}
+          <span class="mod-progress">{{ mod_done.n }}/{{ mod.units | length }}</span>
+          <span class="chevron" id="chevron_mod{{ loop.index }}">▼</span>
+        </div>
+      </div>
+
+      <div class="units-list" id="mod{{ loop.index }}">
+        {% for unit in mod.units %}
+        <a href="/course/{{ course.id }}/unit/{{ unit.id }}" class="unit-row {% if unit._completed %}completed{% endif %}">
+          <div class="unit-status">
+            {% if unit._completed %}
+              <span class="status-icon done">✓</span>
+            {% elif unit._has_content %}
+              <span class="status-icon ready">▶</span>
+            {% else %}
+              <span class="status-icon pending">○</span>
+            {% endif %}
+          </div>
+          <div class="unit-info">
+            <div class="unit-title">{{ unit.title }}</div>
+            <div class="unit-meta">
+              <span>⏱ {{ unit.estimated_minutes }} min</span>
+              {% for topic in unit.topics[:3] %}
+              <span class="topic-tag">{{ topic }}</span>
+              {% endfor %}
+            </div>
+          </div>
+          <div class="unit-right">
+            {% if unit._score %}
+            <span class="score-badge {% if unit._score.pct >= 80 %}score-high{% elif unit._score.pct >= 60 %}score-mid{% else %}score-low{% endif %}">
+              {{ unit._score.pct }}%
+            </span>
+            {% elif unit._has_content %}
+            <span style="font-size:0.75rem;color:var(--neon-cyan);">Leer →</span>
+            {% else %}
+            <span style="font-size:0.75rem;color:var(--text-muted);">Generar →</span>
+            {% endif %}
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- ── Sidebar resumen ───────────────────────────────────── -->
+  <div class="course-summary card animate-in delay-2">
+    <h4>📊 Tu progreso</h4>
+    <div class="summary-stats">
+      <div class="sum-stat">
+        <div class="sum-val" style="color:var(--neon-cyan);">{{ stats.completed }}</div>
+        <div class="sum-lbl">Unidades completadas</div>
+      </div>
+      <div class="sum-stat">
+        <div class="sum-val" style="color:var(--neon-purple);">{{ stats.total_units - stats.completed }}</div>
+        <div class="sum-lbl">Pendientes</div>
+      </div>
+      <div class="sum-stat">
+        <div class="sum-val" style="color:var(--neon-green);">{{ stats.pct }}%</div>
+        <div class="sum-lbl">Completado</div>
+      </div>
+    </div>
+    <a href="/progress" class="btn btn-secondary btn-full" style="margin-top:1rem;">Ver dashboard →</a>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function toggleModule(id) {
+  const el = document.getElementById(id);
+  const ch = document.getElementById('chevron_' + id);
+  const open = !el.classList.contains('collapsed');
+  el.classList.toggle('collapsed', open);
+  ch.textContent = open ? '▶' : '▼';
+}
+// Inicialmente abrir primer módulo
+document.addEventListener('DOMContentLoaded', () => {
+  // todos abiertos por defecto
+});
+</script>
+{% endblock %}

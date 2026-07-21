@@ -1,0 +1,321 @@
+{
+  "id": "05c6040b-9d05-4e77-b9f4-e20f31968208",
+  "title": "JavaScript Moderno y React para Frontend",
+  "description": "Domina el desarrollo frontend con JavaScript ES6+, React y las mejores prácticas de la industria. De cero a tu primera aplicación web profesional.",
+  "level": "intermedio",
+  "language": "JavaScript",
+  "goal": "frontend",
+  "total_weeks": 8,
+  "student_name": "Estudiante Demo",
+  "modules": [
+    {
+      "id": "mod_1",
+      "title": "JavaScript Moderno (ES6+)",
+      "description": "Las características modernas de JavaScript que todo desarrollador frontend profesional usa a diario",
+      "icon": "⚡",
+      "order": 1,
+      "units": [
+        {
+          "id": "mod_1_unit_1",
+          "title": "Arrow Functions, Destructuring y Spread",
+          "description": "Las tres características más usadas del JavaScript moderno para código limpio y expresivo",
+          "topics": [
+            "Arrow functions",
+            "Destructuring de objetos y arrays",
+            "Spread operator",
+            "Rest params",
+            "Default params"
+          ],
+          "estimated_minutes": 40,
+          "content": "## 🚀 JavaScript Moderno: El Estándar Actual\n\nEl JavaScript de 2024 es radicalmente diferente al de hace 10 años. Estas características no son opcionales — son el estándar en cualquier equipo de desarrollo frontend profesional. Dominarlas te hace un desarrollador mucho más productivo.\n\n## 🔹 Arrow Functions\n\nLas arrow functions son una forma más concisa de escribir funciones, y tienen un comportamiento especial con `this`.\n\n```javascript\n// Función tradicional\nfunction sumar(a, b) {\n  return a + b;\n}\n\n// Arrow function equivalente\nconst sumar = (a, b) => a + b;\n\n// Con un solo parámetro, las () son opcionales\nconst doblar = x => x * 2;\n\n// Con cuerpo de múltiples líneas\nconst procesarUsuario = (usuario) => {\n  const nombre = usuario.nombre.toUpperCase();\n  const edad = usuario.edad;\n  return `${nombre} tiene ${edad} años`;\n};\n\n// Arrow functions con arrays — así se usan en el mundo real\nconst precios = [100, 200, 150, 300];\nconst conIVA  = precios.map(p => p * 1.19);\nconst caros   = precios.filter(p => p > 150);\nconst total   = precios.reduce((acc, p) => acc + p, 0);\n\nconsole.log(conIVA);  // [119, 238, 178.5, 357]\nconsole.log(caros);   // [200, 300]\nconsole.log(total);   // 750\n```\n\n## 🔹 Destructuring\n\nExtrae valores de objetos y arrays de forma elegante.\n\n```javascript\n// --- Destructuring de objetos ---\nconst usuario = {\n  nombre: 'María',\n  edad: 28,\n  ciudad: 'Medellín',\n  rol: 'developer'\n};\n\n// Sin destructuring (verboso)\nconst nombre = usuario.nombre;\nconst edad = usuario.edad;\n\n// Con destructuring (limpio)\nconst { nombre, edad, ciudad } = usuario;\nconsole.log(nombre);  // 'María'\n\n// Con alias y valor por defecto\nconst { nombre: nombreCompleto, pais = 'Colombia' } = usuario;\nconsole.log(nombreCompleto);  // 'María'\nconsole.log(pais);            // 'Colombia' (default)\n\n// --- Destructuring de arrays ---\nconst coordenadas = [4.6097, -74.0817, 2600];\nconst [latitud, longitud, altitud] = coordenadas;\nconsole.log(`Lat: ${latitud}, Lon: ${longitud}`);\n\n// Swap elegante de variables\nlet a = 1, b = 2;\n[a, b] = [b, a];\nconsole.log(a, b);  // 2 1\n\n// En parámetros de funciones\nconst mostrarUsuario = ({ nombre, edad, rol = 'usuario' }) => {\n  console.log(`${nombre} (${edad}) - ${rol}`);\n};\nmostrarUsuario(usuario);  // María (28) - developer\n```\n\n## 🔹 Spread Operator y Rest Params\n\n```javascript\n// --- Spread con arrays ---\nconst frutas = ['manzana', 'banana'];\nconst verduras = ['zanahoria', 'brócoli'];\n\n// Combinar arrays\nconst alimentos = [...frutas, ...verduras];\nconsole.log(alimentos);  // ['manzana', 'banana', 'zanahoria', 'brócoli']\n\n// Clonar sin referencia (¡importante!)\nconst original = [1, 2, 3];\nconst copia = [...original];  // copia independiente\n\n// --- Spread con objetos ---\nconst config = { tema: 'oscuro', idioma: 'es' };\nconst userConfig = { ...config, usuario: 'Juan', tema: 'claro' };\n// { tema: 'claro', idioma: 'es', usuario: 'Juan' } — 'claro' sobreescribe 'oscuro'\n\n// --- Rest params: función que acepta cualquier número de args ---\nconst sumarTodo = (...numeros) => numeros.reduce((a, b) => a + b, 0);\nconsole.log(sumarTodo(1, 2, 3, 4, 5));  // 15\n```\n\n## 💡 Puntos Clave\n\n- Las **arrow functions** son más concisas y heredan `this` del contexto externo (crucial en React)\n- El **destructuring** evita escribir `obj.prop` repetidamente y hace el código más legible\n- El **spread `...`** clona arrays y objetos sin referencia — evita mutaciones accidentales\n- Los **parámetros por defecto** eliminan la necesidad de `if (!param) param = valor`\n- Estas características son la base de **React**, **Vue** y todo framework moderno\n- `map`, `filter` y `reduce` con arrow functions reemplazan la mayoría de los bucles `for`\n\n## 🎯 Practica Ahora\n\n**Ejercicio 1:** Tienes un array de productos `[{nombre:'Laptop',precio:2500},{nombre:'Mouse',precio:45},{nombre:'Monitor',precio:800}]`. Usa destructuring y arrow functions para: filtrar los que cuestan más de $100, aplicarles un descuento del 10%, y mostrar solo los nombres.\n\n**Ejercicio 2:** Crea una función `mergeConfigs` que reciba un objeto de config por defecto y uno de config del usuario, y retorne la mezcla (el usuario tiene prioridad).\n\n---\n\n🌟 ¡Excelente trabajo! Estas tres características aparecerán en cada línea de código React que escribas. En la próxima unidad dominarás Promises y Async/Await para manejar operaciones asíncronas como llamadas a APIs.",
+          "quiz": {
+            "questions": [
+              {
+                "id": 1,
+                "type": "multiple_choice",
+                "question": "¿Qué hace el siguiente código? `const [first, ...rest] = [1, 2, 3, 4, 5];`",
+                "options": [
+                  "Crea una variable first=1 y rest=[2,3,4,5]",
+                  "Crea first=[1] y rest=[2,3,4,5]",
+                  "Genera un error de sintaxis",
+                  "Crea first=1 y rest=4 (el último)"
+                ],
+                "correct": 0,
+                "explanation": "El `...rest` en destructuring de array captura 'el resto' de los elementos. `first` recibe el primer valor (1) y `rest` recibe todos los demás ([2,3,4,5])."
+              },
+              {
+                "id": 2,
+                "type": "multiple_choice",
+                "question": "¿Cuál es el resultado de `['a','b','c'].map(x => x.toUpperCase()).join('-')`?",
+                "options": [
+                  "'A-B-C'",
+                  "['A','B','C']",
+                  "'ABC'",
+                  "Error: map no es función"
+                ],
+                "correct": 0,
+                "explanation": "`map` transforma cada elemento a mayúsculas → `['A','B','C']`, luego `join('-')` los une con guión → `'A-B-C'`."
+              },
+              {
+                "id": 3,
+                "type": "true_false",
+                "question": "El spread operator `...` siempre crea una copia profunda (deep copy) de un objeto.",
+                "options": [
+                  "Verdadero",
+                  "Falso"
+                ],
+                "correct": 1,
+                "explanation": "Falso. El spread crea una copia SUPERFICIAL (shallow copy). Las propiedades que son objetos anidados todavía se comparten por referencia. Para copias profundas se usa `JSON.parse(JSON.stringify(obj))` o `structuredClone()`."
+              },
+              {
+                "id": 4,
+                "type": "multiple_choice",
+                "question": "¿Qué retorna `const suma = (...nums) => nums.reduce((a,b) => a+b, 0); suma(1,2,3,4)`?",
+                "options": [
+                  "Error: nums no está definido",
+                  "10",
+                  "[1,2,3,4]",
+                  "0"
+                ],
+                "correct": 1,
+                "explanation": "Los rest params `...nums` capturan todos los argumentos como array [1,2,3,4]. `reduce` con acumulador inicial 0 suma todos: 0+1+2+3+4 = 10."
+              },
+              {
+                "id": 5,
+                "type": "multiple_choice",
+                "question": "¿Cuál de estas arrow functions tiene la sintaxis INCORRECTA?",
+                "options": [
+                  "const f = x => x * 2",
+                  "const f = (x, y) => x + y",
+                  "const f = () => 'hola'",
+                  "const f = x, y => x + y"
+                ],
+                "correct": 3,
+                "explanation": "Cuando hay más de un parámetro, los paréntesis son OBLIGATORIOS: `(x, y) => x + y`. La sintaxis `x, y => ...` sin paréntesis es un error de sintaxis."
+              }
+            ]
+          },
+          "completed": false,
+          "score": null
+        },
+        {
+          "id": "mod_1_unit_2",
+          "title": "Promises y Async/Await",
+          "description": "Maneja operaciones asíncronas como llamadas a APIs de forma limpia y legible",
+          "topics": [
+            "Callbacks vs Promises",
+            ".then() y .catch()",
+            "async/await",
+            "Promise.all()",
+            "fetch API",
+            "Manejo de errores"
+          ],
+          "estimated_minutes": 50,
+          "content": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        },
+        {
+          "id": "mod_1_unit_3",
+          "title": "Módulos ES6 y Gestión de Paquetes",
+          "description": "Organiza tu código en módulos y usa npm para gestionar dependencias",
+          "topics": [
+            "import/export",
+            "Default vs named exports",
+            "npm / yarn",
+            "package.json",
+            "Bundlers básicos"
+          ],
+          "estimated_minutes": 35,
+          "content": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        }
+      ]
+    },
+    {
+      "id": "mod_2",
+      "title": "React: Interfaces Reactivas Modernas",
+      "description": "Construye interfaces de usuario dinámicas con el framework más demandado del mercado",
+      "icon": "⚛️",
+      "order": 2,
+      "units": [
+        {
+          "id": "mod_2_unit_1",
+          "title": "Componentes, Props y JSX",
+          "description": "Los bloques de construcción de cualquier aplicación React",
+          "topics": [
+            "Componentes funcionales",
+            "JSX",
+            "Props",
+            "Children",
+            "PropTypes",
+            "Composición de componentes"
+          ],
+          "estimated_minutes": 50,
+          "content": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        },
+        {
+          "id": "mod_2_unit_2",
+          "title": "Estado y Hooks Esenciales",
+          "description": "Maneja el estado de tus componentes con useState, useEffect y useRef",
+          "topics": [
+            "useState",
+            "useEffect",
+            "useRef",
+            "useCallback",
+            "useMemo",
+            "Reglas de los Hooks"
+          ],
+          "estimated_minutes": 60,
+          "content": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        },
+        {
+          "id": "mod_2_unit_3",
+          "title": "Manejo de Formularios y Eventos",
+          "description": "Crea formularios controlados y maneja eventos del usuario de forma profesional",
+          "topics": [
+            "Eventos onClick/onChange",
+            "Formularios controlados",
+            "Validación",
+            "Custom hooks para formularios"
+          ],
+          "estimated_minutes": 45,
+          "content": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        },
+        {
+          "id": "mod_2_unit_4",
+          "title": "Context API y Estado Global",
+          "description": "Comparte estado entre componentes sin prop drilling usando Context API",
+          "topics": [
+            "createContext",
+            "useContext",
+            "Providers",
+            "Cuándo usar Context vs props",
+            "Patrones comunes"
+          ],
+          "estimated_minutes": 45,
+          "content": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        }
+      ]
+    },
+    {
+      "id": "mod_3",
+      "title": "Estilado y Diseño UI",
+      "description": "Crea interfaces visualmente atractivas y responsivas con CSS moderno y Tailwind",
+      "icon": "🎨",
+      "order": 3,
+      "units": [
+        {
+          "id": "mod_3_unit_1",
+          "title": "CSS Grid y Flexbox: Layout Moderno",
+          "description": "Domina los dos sistemas de layout más poderosos del CSS moderno",
+          "topics": [
+            "Flexbox",
+            "CSS Grid",
+            "Responsive design",
+            "Media queries",
+            "Container queries"
+          ],
+          "estimated_minutes": 50,
+          "content": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        },
+        {
+          "id": "mod_3_unit_2",
+          "title": "Tailwind CSS: Utility-First",
+          "description": "Estiliza componentes React de forma rápida sin salir de tu JSX",
+          "topics": [
+            "Utilidades básicas",
+            "Responsive con Tailwind",
+            "Componentes reutilizables",
+            "Dark mode",
+            "Customización"
+          ],
+          "estimated_minutes": 45,
+          "content": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        }
+      ]
+    },
+    {
+      "id": "mod_4",
+      "title": "Proyecto y Deploy",
+      "description": "Construye y despliega una aplicación React completa en producción",
+      "icon": "🚀",
+      "order": 4,
+      "units": [
+        {
+          "id": "mod_4_unit_1",
+          "title": "React Router y Navegación SPA",
+          "description": "Crea aplicaciones de página única con múltiples vistas usando React Router",
+          "topics": [
+            "BrowserRouter",
+            "Route y Routes",
+            "Link",
+            "useNavigate",
+            "useParams",
+            "Rutas protegidas"
+          ],
+          "estimated_minutes": 50,
+          "content": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        },
+        {
+          "id": "mod_4_unit_2",
+          "title": "Consumo de APIs REST",
+          "description": "Conecta tu frontend a APIs reales con fetch, axios y manejo de estados de carga",
+          "topics": [
+            "fetch / axios",
+            "GET, POST, PUT, DELETE",
+            "Loading states",
+            "Error handling",
+            "Custom hooks para APIs"
+          ],
+          "estimated_minutes": 50,
+          "content": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        },
+        {
+          "id": "mod_4_unit_3",
+          "title": "Deploy con Vercel y Optimización",
+          "description": "Lleva tu aplicación React a producción con un deploy profesional en minutos",
+          "topics": [
+            "Vite para build",
+            "Deploy en Vercel",
+            "Variables de entorno",
+            "Performance básico",
+            "Lighthouse"
+          ],
+          "estimated_minutes": 35,
+          "content": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        }
+      ]
+    }
+  ]
+}

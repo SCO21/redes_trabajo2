@@ -1,0 +1,345 @@
+{
+  "title": "Desarrollo Full Stack de Alto Rendimiento: Arquitectura Node.js, Optimización de Datos y Cloud para Desarrolladores Python",
+  "description": "Domina el diseño de arquitecturas escalables y seguras integrando Node.js y Python con bases de datos optimizadas. Al finalizar, serás capaz de diseñar, probar y desplegar aplicaciones robustas en la nube de AWS con pipelines de CI/CD automatizados.",
+  "level": "avanzado",
+  "language": "Python",
+  "goal": "fullstack",
+  "total_weeks": 10,
+  "student_name": "Santiago",
+  "modules": [
+    {
+      "id": "mod_1",
+      "title": "Arquitectura de Software y Patrones de Diseño en Node.js",
+      "description": "Domina la transición conceptual de Python a Node.js, estructurando aplicaciones robustas, asíncronas y altamente escalables utilizando patrones de diseño avanzados.",
+      "icon": "🚀",
+      "order": 1,
+      "units": [
+        {
+          "id": "mod_1_unit_1",
+          "title": "Asincronía Avanzada y el Event Loop",
+          "description": "Comprende el funcionamiento interno de Node.js comparado con el modelo de Python para escribir código asíncrono no bloqueante de alta eficiencia.",
+          "topics": [
+            "Event Loop, microtasks y macrotasks",
+            "Comparativa de concurrencia: Asyncio (Python) vs Event Loop (Node.js)",
+            "Gestión avanzada de Promises y async/await",
+            "Manejo de streams y buffers para procesamiento de datos masivos"
+          ],
+          "estimated_minutes": 45,
+          "difficulty": "avanzado",
+          "content": null,
+          "image": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        },
+        {
+          "id": "mod_1_unit_2",
+          "title": "Patrones de Diseño Creacionales y Estructurales",
+          "description": "Aplica patrones de diseño clásicos adaptados al ecosistema de Node.js para desacoplar componentes y mejorar la mantenibilidad.",
+          "topics": [
+            "Patrón Singleton y Factory en JavaScript/TypeScript",
+            "Inyección de Dependencias (DI) y contenedores de inversión de control",
+            "Patrón Proxy y Decorator para extender funcionalidades",
+            "Implementación práctica de un middleware personalizado"
+          ],
+          "estimated_minutes": 50,
+          "difficulty": "avanzado",
+          "content": null,
+          "image": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        },
+        {
+          "id": "mod_1_unit_3",
+          "title": "Arquitectura Limpia y Diseño Guiado por el Dominio (DDD)",
+          "description": "Estructura tus aplicaciones backend separando las reglas de negocio de los detalles de infraestructura.",
+          "topics": [
+            "Principios SOLID aplicados a arquitecturas de Node.js",
+            "Capas de Clean Architecture: Entidades, Casos de Uso y Adaptadores",
+            "Introducción a Domain-Driven Design (DDD) y bounded contexts",
+            "Refactorización de un monolito desordenado a arquitectura limpia"
+          ],
+          "estimated_minutes": 60,
+          "difficulty": "avanzado",
+          "content": "Hola Santiago. Qué alegría saludarte. Si estás aquí, es porque no te conformas con escribir código que simplemente \"funcione\". Estás buscando la maestría: diseñar sistemas altamente escalables, mantenibles en el tiempo y capaces de soportar cargas extremas sin colapsar bajo el peso de su propia deuda técnica.\n\nHoy entraremos en el olimpo de la ingeniería de software. Vamos a dominar la **Arquitectura Limpia (Clean Architecture)** y el **Diseño Guiado por el Dominio (DDD)**. Aunque tu meta final incluye dominar Node.js de alto rendimiento, aprenderemos estos conceptos universales usando Python. ¿Por qué? Porque Python nos permite modelar la lógica de negocio de forma increíblemente limpia, ayudándote a entender los patrones de diseño sin la distracción de la sintaxis compleja. Una vez que domines esto en Python, implementarlo en TypeScript/Node.js o en la nube (AWS/GCP) será un juego de niños.\n\n¡Prepara tu café, abre tu editor de código y comencemos!\n\n---\n\n## 🎯 ¿Por qué importa esto?\n\nCuando Netflix decidió migrar su monolito a microservicios, el verdadero reto no fue la infraestructura, sino cómo separar el código de forma que un cambio en la pasarela de pagos no rompiera el sistema de recomendaciones. Aplicar Clean Architecture y DDD te permitirá diseñar sistemas donde el motor de base de datos o el framework web sean simples detalles intercambiables, reduciendo el costo de mantenimiento de tus aplicaciones a prácticamente cero.\n\n---\n\n## 🔑 Conceptos Fundamentales\n\nPara construir software de alto rendimiento, debemos dejar de pensar en \"tablas de bases de datos\" y empezar a pensar en \"reglas de negocio\". Aquí están los pilares que transformarán tu mentalidad de programador a arquitecto.\n\n### 1. Principios SOLID en Arquitecturas Modernas\nAunque los principios SOLID nacieron en la era de la programación orientada a objetos clásica, hoy son vitales para diseñar microservicios y APIs de alto rendimiento en Node.js y Python. Nos enfocaremos en dos que son la columna vertebral de la Arquitectura Limpia:\n\n*   **SRP (Principio de Responsabilidad Única):** Un módulo o clase debe tener *una sola razón para cambiar*. En arquitecturas web, esto significa que tu controlador HTTP solo debe preocuparse por recibir la petición y devolver la respuesta; jamás debe contener consultas SQL o lógica de negocio.\n*   **DIP (Principio de Inversión de Dependencias):** Los módulos de alto nivel (tu lógica de negocio) no deben depender de módulos de bajo nivel (tu base de datos o tu cliente HTTP). Ambos deben depender de **abstracciones** (interfaces o clases abstractas). Esto nos permite \"enchufar\" y \"desenchufar\" tecnologías (por ejemplo, cambiar PostgreSQL por MongoDB) sin tocar una sola línea de lógica de negocio.\n\n### 2. Las Capas de Clean Architecture (La Cebolla)\nImagina tu aplicación como una cebolla. Las dependencias solo pueden ir **hacia adentro**. Las capas externas conocen a las internas, pero las internas jamás saben qué pasa en el exterior.\n\n```text\n    ┌──────────────────────────────────────────────┐\n    │  Frameworks y Drivers (FastAPI, Express, DB) │\n    │    ┌────────────────────────────────────┐    │\n    │    │ Interface Adapters (Repositories)  │    │\n    │    │    ┌──────────────────────────┐    │    │\n    │    │    │ Use Cases (Interactors)  │    │    │\n    │    │    │    ┌────────────────┐    │    │    │\n    │    │    │    │    Entities    │    │    │    │\n    │    │    │    └────────────────┘    │    │    │\n    │    │    └──────────────────────────┘    │    │\n    │    └────────────────────────────────────┘    │\n    └──────────────────────────────────────────────┘\n```\n\n*   **Entidades (Entities):** Son el núcleo. Contienen las reglas de negocio globales de la empresa. Son clases puras, sin frameworks ni ORMs.\n*   **Casos de Uso (Use Cases / Interactors):** Representan las acciones específicas de la aplicación (ej: `RegistrarUsuario`, `ProcesarPago`). Coordinan el flujo de datos hacia y desde las entidades.\n*   **Adaptadores de Interfaz (Interface Adapters):** Traducen los datos entre el formato de los casos de uso y el formato de agentes externos. Aquí viven los Repositorios (que encapsulan el acceso a datos) y los Controladores.\n*   **Frameworks y Drivers:** La capa más externa. Aquí reside la base de datos (PostgreSQL, Redis), el framework web (FastAPI, Express) y las herramientas de mensajería (RabbitMQ).\n\n### 3. Introducción a Domain-Driven Design (DDD)\nDDD no es una tecnología; es una filosofía de diseño que alinea el código con el negocio.\n\n*   **Bounded Context (Contexto Delimitado):** Es una frontera conceptual donde un modelo de dominio específico tiene sentido. Por ejemplo, la palabra \"Usuario\" significa algo muy diferente para el contexto de *Autenticación* (email, password) que para el contexto de *Soporte Técnico* (historial de tickets, nivel de SLA). Intentar crear una única base de datos con una tabla \"Usuario\" gigante es el primer paso hacia el desastre arquitectónico.\n*   **Entities vs. Value Objects:**\n    *   Una **Entidad** tiene una identidad única que sobrevive en el tiempo (ej: un `Usuario` con ID `usr_992`).\n    *   Un **Value Object** se define únicamente por sus atributos y es inmutable. Si cambias un atributo, es un objeto nuevo (ej: un `Precio` de `10 USD`). No tiene ID.\n*   **Aggregates (Agregados):** Un conjunto de objetos de dominio que se tratan como una sola unidad de cambio de estado. Tienen una \"Raíz del Agregado\" (Aggregate Root) a través de la cual se accede a todo el grupo.\n\n> ⚠️ **Error Común a Evitar:** *El Dominio Anémico.* Ocurre cuando tus entidades son simples contenedores de datos (solo `getters` y `setters`) y toda la lógica de negocio está dispersa en servicios. Las entidades deben tener comportamiento y validar sus propias reglas de negocio.\n\n---\n\n## 💻 En la Práctica — Código\n\nVamos a implementar estos conceptos de forma progresiva. Primero crearemos la estructura de DDD básica (Entidades y Value Objects), y luego aplicaremos la Inversión de Dependencias (DIP).\n\n### Paso 1: Creando Entidades y Value Objects (DDD)\n\nEn este ejemplo, definiremos un Value Object `Dinero` que se autovalida, y una Entidad `Producto` que protege sus propias reglas de negocio.\n\n```python\nfrom dataclasses import dataclass\nfrom typing import Any\n\n# --- VALUE OBJECT ---\n@dataclass(frozen=True)  # frozen=True hace que el objeto sea inmutable\nclass Dinero:\n    cantidad: float\n    moneda: str\n\n    def __post_init__(self):\n        # Regla de negocio: No podemos tener dinero negativo\n        if self.cantidad < 0:\n            raise ValueError(\"La cantidad de dinero no puede ser negativa\")\n        if len(self.moneda) != 3:\n            raise ValueError(\"La moneda debe usar el código ISO de 3 letras (ej: USD)\")\n\n    def sumar(self, otro: \"Dinero\") -> \"Dinero\":\n        if self.moneda != otro.moneda:\n            raise ValueError(\"No se pueden sumar diferentes monedas directamente\")\n        return Dinero(self.cantidad + otro.cantidad, self.moneda)\n\n\n# --- ENTIDAD ---\nclass Producto:\n    def __init__(self, producto_id: str, nombre: str, precio: Dinero):\n        if not producto_id:\n            raise ValueError(\"El ID del producto no puede estar vacío\")\n        self.id = producto_id\n        self.nombre = nombre\n        self.precio = precio  # Asignamos el Value Object\n        self.activo = True\n\n    def aplicar_descuento(self, porcentaje: float):\n        # La entidad maneja su propio estado y reglas de negocio\n        if not (0 <= porcentaje <= 100):\n            raise ValueError(\"El descuento debe estar entre 0% y 100%\")\n        \n        nueva_cantidad = self.precio.cantidad * (1 - (porcentaje / 100))\n        self.precio = Dinero(nueva_cantidad, self.precio.moneda)\n\n    def desactivar(self):\n        self.activo = False\n\n\n# --- PRUEBA DE EJECUCIÓN ---\nif __name__ == \"__main__\":\n    try:\n        precio_inicial = Dinero(100.0, \"USD\")\n        producto = Producto(\"prod_001\", \"Laptop de Alto Rendimiento\", precio_inicial)\n        \n        print(f\"Producto creado: {producto.nombre} - {producto.precio.cantidad} {producto.precio.moneda}\")\n        \n        # Aplicamos regla de negocio\n        producto.aplicar_descuento(15)\n        print(f\"Precio tras descuento del 15%: {producto.precio.cantidad} {producto.precio.moneda}\")\n        \n        # Esto lanzará un error de validación del Value Object\n        precio_invalido = Dinero(-50, \"USD\")\n    except ValueError as e:\n        print(f\"Error esperado capturado con éxito: {e}\")\n```\n\n#### Output esperado:\n```text\nProducto creado: Laptop de Alto Rendimiento - 100.0 USD\nPrecio tras descuento del 15%: 85.0 USD\nError esperado capturado con éxito: La cantidad de dinero no puede ser negativa\n```\n\n---\n\n### Paso 2: Inversión de Dependencias (DIP) y Casos de Uso\n\nAhora crearemos un Caso de Uso para registrar productos. El caso de uso no sabrá si estamos guardando en PostgreSQL, MongoDB o en memoria. Dependerá de una interfaz abstracta.\n\n```python\nfrom abc import ABC, abstractmethod\nfrom typing import List, Optional\n\n# --- PUERTO (Interface / Abstracción) ---\n# En Node.js/TypeScript usarías una 'interface'. En Python usamos ABC (Abstract Base Classes)\nclass ProductoRepository(ABC):\n    @abstractmethod\n    def guardar(self, producto: Producto) -> None:\n        pass\n\n    @abstractmethod\n    def buscar_por_id(self, producto_id: str) -> Optional[Producto]:\n        pass\n\n\n# --- CASO DE USO ---\n# Esta clase representa la lógica de la aplicación. No sabe NADA de bases de datos.\nclass CrearProductoUseCase:\n    def __init__(self, repository: ProductoRepository):\n        # Inyección de dependencias a través del constructor\n        self.repository = repository\n\n    def ejecutar(self, producto_id: str, nombre: str, cantidad: float, moneda: str) -> Producto:\n        # 1. Crear Value Object y Entidad (Reglas de dominio)\n        precio = Dinero(cantidad, moneda)\n        nuevo_producto = Producto(producto_id, nombre, precio)\n        \n        # 2. Persistir usando la abstracción\n        self.repository.guardar(nuevo_producto)\n        return nuevo_producto\n\n\n# --- ADAPTADOR (Implementación concreta para pruebas) ---\nclass InMemoryProductoRepository(ProductoRepository):\n    def __init__(self):\n        self._db = {}\n\n    def guardar(self, producto: Producto) -> None:\n        self._db[producto.id] = producto\n        print(f\"[DB In-Memory] Producto {producto.nombre} guardado correctamente.\")\n\n    def buscar_por_id(self, producto_id: str) -> Optional[Producto]:\n        return self._db.get(producto_id)\n\n\n# --- ORQUESTACIÓN ---\nif __name__ == \"__main__\":\n    # Instanciamos el adaptador concreto\n    repo_memoria = InMemoryProductoRepository()\n    \n    # Inyectamos el adaptador en el caso de uso\n    caso_uso = CrearProductoUseCase(repo_memoria)\n    \n    # Ejecutamos la acción\n    producto_creado = caso_uso.ejecutar(\"prod_99\", \"Teclado Mecánico\", 45.0, \"USD\")\n    print(f\"Proceso completado para: {producto_creado.id}\")\n```\n\n#### Output esperado:\n```text\n[DB In-Memory] Producto Teclado Mecánico guardado correctamente.\nProceso completado para: prod_99\n```\n\n---\n\n## 🧩 Caso de Uso Real: Refactorización de un Monolito Desordenado\n\nSantiago, imagina que heredas un sistema de suscripción de usuarios \"legacy\" escrito a toda prisa. Todo está acoplado en un solo archivo: validaciones, envío de emails con SMTP directo y consultas SQL crudas. Si el servidor SMTP se cae, la base de datos queda corrupta. Si migran a AWS SES, hay que reescribir todo el sistema.\n\nVamos a refactorizar este desastre aplicando **Arquitectura Limpia** y **DDD**.\n\n### Estructura de nuestro diseño limpio:\n1.  **Dominio:** `Suscriptor` (Entidad), `Email` (Value Object), Interfaces (Puertos).\n2.  **Casos de Uso:** `RegistrarSuscripcion` (Lógica de negocio).\n3.  **Infraestructura (Adaptadores):** `SQLAlchemySuscriptorRepository` (simulado), `SendGridNotificationService` (simulado).\n\nAquí tienes la implementación completa y profesional:\n\n```python\nfrom abc import ABC, abstractmethod\nimport re\n\n# ==========================================\n# 1. CAPA DE DOMINIO (Reglas de Negocio Puras)\n# ==========================================\n\nclass Email(ABC):\n    def __init__(self, direccion: str):\n        if not self._validar_email(direccion):\n            raise ValueError(f\"La dirección de email '{direccion}' no es válida.\")\n        self.direccion = direccion\n\n    def _validar_email(self, email: str) -> bool:\n        patron = r\"^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\\.[a-zA-Z0-9-.]+$\"\n        return bool(re.match(patron, email))\n\n\nclass Suscriptor:\n    def __init__(self, suscriptor_id: str, nombre: str, email: Email):\n        self.id = suscriptor_id\n        self.nombre = nombre\n        self.email = email\n        self.activo = False  # Requiere confirmación de email\n\n    def activar(self):\n        self.activo = True\n\n\n# --- PUERTOS / INTERFACES (Definen el contrato con el exterior) ---\n\nclass SuscriptorRepository(ABC):\n    @abstractmethod\n    def guardar(self, suscriptor: Suscriptor) -> None:\n        pass\n\n    @abstractmethod\n    def buscar_por_email(self, email: Email) -> bool:\n        \"\"\"Retorna True si el email ya está registrado.\"\"\"\n        pass\n\n\nclass NotificationService(ABC):\n    @abstractmethod\n    def enviar_bienvenida(self, suscriptor: Suscriptor) -> None:\n        pass\n\n\n# ==========================================\n# 2. CAPA de APLICACIÓN (Casos de Uso)\n# ==========================================\n\nclass RegistrarSuscripcionUseCase:\n    def __init__(self, repo: SuscriptorRepository, notifier: NotificationService):\n        # Inyección de dependencias\n        self.repo = repo\n        self.notifier = notifier\n\n    def ejecutar(self, suscriptor_id: str, nombre: str, email_str: str) -> Suscriptor:\n        # 1. Creamos objetos de dominio (validación automática)\n        email = Email(email_str)\n        \n        # 2. Aplicamos regla de negocio: No permitir duplicados\n        if self.repo.buscar_por_email(email):\n            raise ValueError(\"El email ya se encuentra registrado en el sistema\")\n            \n        nuevo_suscriptor = Suscriptor(suscriptor_id, nombre, email)\n        \n        # 3. Guardamos en el almacenamiento (sin importar cuál sea)\n        self.repo.guardar(nuevo_suscriptor)\n        \n        # 4. Enviamos notificación\n        self.notifier.enviar_bienvenida(nuevo_suscriptor)\n        \n        # 5. Activamos al suscriptor tras enviar la notificación con éxito\n        nuevo_suscriptor.activar()\n        self.repo.guardar(nuevo_suscriptor) # Actualizamos estado\n        \n        return nuevo_suscriptor\n\n\n# ==========================================\n# 3. CAPA DE INFRAESTRUCTURA (Adaptadores de bajo nivel)\n# ==========================================\n\nclass PostgresSuscriptorRepository(SuscriptorRepository):\n    \"\"\"Simulación de un adaptador real PostgreSQL usando SQLAlchemy\"\"\"\n    def __init__(self):\n        self._tabla_usuarios = {} # Simulación de base de datos física\n\n    def guardar(self, suscriptor: Suscriptor) -> None:\n        # Convertimos la Entidad de Dominio a un formato de base de datos\n        self._tabla_usuarios[suscriptor.email.direccion] = {\n            \"id\": suscriptor.id,\n            \"nombre\": suscriptor.nombre,\n            \"activo\": suscriptor.activo\n        }\n        print(f\"[PostgreSQL DB] Guardado suscriptor: {suscriptor.nombre} (Activo: {suscriptor.activo})\")\n\n    def buscar_por_email(self, email: Email) -> bool:\n        return email.direccion in self._tabla_usuarios\n\n\nclass AWS_SES_NotificationService(NotificationService):\n    \"\"\"Simulación de envío de emails a través de AWS Cloud\"\"\"\n    def enviar_bienvenida(self, suscriptor: Suscriptor) -> None:\n        # Aquí iría el código del SDK de AWS (boto3 en Python)\n        print(f\"[AWS SES Cloud] Enviando email de bienvenida a {suscriptor.email.direccion}...\")\n\n\n# ==========================================\n# 4. CAPA DE PRESENTACIÓN / CONTROLADOR\n# ==========================================\n\n# Simula un controlador de API en FastAPI o Express de Node.js\ndef post_registrar_usuario_endpoint(user_id: str, nombre: str, email: str):\n    print(\"\\n--- INICIANDO PETICIÓN HTTP POST ---\")\n    \n    # 1. Composición de dependencias (Esto se suele automatizar con un contenedor de DI)\n    db_adapter = PostgresSuscriptorRepository()\n    email_adapter = AWS_SES_NotificationService()\n    \n    use_case = RegistrarSuscripcionUseCase(db_adapter, email_adapter)\n    \n    # 2. Ejecución y manejo de respuestas HTTP\n    try:\n        suscriptor = use_case.ejecutar(user_id, nombre, email)\n        return {\"status\": \"success\", \"data\": {\"id\": suscriptor.id, \"activo\": suscriptor.activo}}\n    except ValueError as err:\n        return {\"status\": \"error\", \"message\": str(err)}\n\n\n# --- FLUJO DE PRUEBA ---\nif __name__ == \"__main__\":\n    # Prueba 1: Flujo Exitoso\n    resultado1 = post_registrar_usuario_endpoint(\"usr_1\", \"Santiago\", \"santiago@dev.com\")\n    print(f\"Respuesta API: {resultado1}\")\n    \n    # Prueba 2: Intento de duplicado\n    # (Para simular persistencia real, reusaremos la instancia del adaptador en un escenario real, \n    # pero aquí el endpoint instancia de cero. Vamos a simular el error de validación de email)\n    resultado2 = post_registrar_usuario_endpoint(\"usr_2\", \"Santiago Duplicado\", \"email_invalido_de_santiago\")\n    print(f\"Respuesta API: {resultado2}\")\n```\n\n#### Output esperado:\n```text\n--- INICIANDO PETICIÓN HTTP POST ---\n[PostgreSQL DB] Guardado suscriptor: Santiago (Activo: False)\n[AWS SES Cloud] Enviando email de bienvenida a santiago@dev.com...\n[PostgreSQL DB] Guardado suscriptor: Santiago (Activo: True)\nRespuesta API: {'status': 'success', 'data': {'id': 'usr_1', 'activo': True}}\n\n--- INICIANDO PETICIÓN HTTP POST ---\nRespuesta API: {'status': 'error', 'message': \"La dirección de email 'email_invalido_de_santiago' no es válida.\"}\n```\n\n---\n\n## 💡 Puntos Clave\n\n1.  **La regla de dependencia es absoluta:** Las dependencias de código siempre deben apuntar hacia adentro. El dominio no sabe que existe la base de datos o la web.\n2.  **Entidades vs. Value Objects:** Las entidades se identifican por su ID; los Value Objects por sus atributos y son inmutables.\n3.  **Inversión de Dependencias (DIP):** Permite aislar tu lógica de negocio de la infraestructura usando interfaces o clases abstractas.\n4.  **Desacoplamiento de Frameworks:** Al usar Clean Architecture, tu framework web (FastAPI, Express) es solo un \"mecanismo de entrega\" de peticiones. Cambiar de framework toma horas, no meses.\n5.  **Dominios Ricos:** Evita los dominios anémicos. Haz que tus entidades validen sus propias reglas de negocio en el constructor o en sus métodos.\n\n---\n\n## 🎯 Reto Personal\n\nPara consolidar lo aprendido hoy, realiza las siguientes modificaciones al código del **Caso de Uso Real**:\n\n### Reto 1: Implementar un nuevo adaptador de notificación\nCrea una nueva clase llamada `SlackNotificationService` que herede de `NotificationService`. En lugar de simular el envío de un email, debe imprimir un mensaje simulando que envía una alerta a un canal de Slack de operaciones con el texto: `\"[Slack Admin] Nuevo usuario registrado: {suscriptor.nombre}\"`. Reemplaza el servicio de AWS SES por este nuevo servicio en el controlador y observa cómo la lógica de negocio no cambia en absoluto.\n\n### Reto 2: Agregar una regla de negocio en el Dominio\nModifica la clase `Email` para que, además de validar el formato del correo, lance un error si el correo pertenece a un dominio desechable como `\"mailinator.com\"` o `\"tempmail.com\"`.\n\n*Pista para el Reto 2:* Puedes usar el método `.endswith()` de los strings de Python dentro del método `_validar_email`.\n\n---\n\nSantiago, comprender la arquitectura de software avanzada te separa inmediatamente de los programadores promedio. Estás construyendo las bases para ser un arquitecto de software capaz de liderar equipos y diseñar sistemas cloud de alto rendimiento. ¡Sigue adelante, con esta disciplina no habrá sistema que se resista a tu talento!",
+          "image": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        }
+      ]
+    },
+    {
+      "id": "mod_2",
+      "title": "Optimización de Bases de Datos (SQL/NoSQL) y Caché con Redis",
+      "description": "Aprende a diseñar, indexar y acelerar el acceso a datos utilizando estrategias avanzadas de almacenamiento relacional, no relacional y en memoria.",
+      "icon": "💾",
+      "order": 2,
+      "units": [
+        {
+          "id": "mod_2_unit_1",
+          "title": "Optimización y Modelado Avanzado en SQL",
+          "description": "Lleva tus habilidades de bases de datos relacionales al límite optimizando consultas complejas y estructuras de almacenamiento.",
+          "topics": [
+            "Estrategias de indexación avanzadas (B-Tree, Hash, GIN)",
+            "Análisis de planes de ejecución (EXPLAIN ANALYZE)",
+            "Optimización de joins, subconsultas y funciones de ventana",
+            "Estrategias de particionamiento y replicación de bases de datos"
+          ],
+          "estimated_minutes": 55,
+          "difficulty": "avanzado",
+          "content": null,
+          "image": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        },
+        {
+          "id": "mod_2_unit_2",
+          "title": "Modelado NoSQL para Alta Disponibilidad",
+          "description": "Diseña esquemas eficientes en bases de datos documentales y clave-valor evitando los antipatrones comunes.",
+          "topics": [
+            "Modelado por agregación vs referenciación en MongoDB",
+            "Patrones de diseño en DynamoDB (Single-Table Design)",
+            "Consistencia eventual vs consistencia fuerte",
+            "Migración de datos relacionales a esquemas NoSQL"
+          ],
+          "estimated_minutes": 50,
+          "difficulty": "avanzado",
+          "content": null,
+          "image": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        },
+        {
+          "id": "mod_2_unit_3",
+          "title": "Estrategias de Caché Distribuido con Redis",
+          "description": "Implementa capas de caché ultrarrápidas para reducir la latencia de tus aplicaciones y proteger tus bases de datos principales.",
+          "topics": [
+            "Arquitectura de Redis y tipos de datos avanzados (Sorted Sets, HyperLogLog)",
+            "Patrones de caché: Cache-Aside, Write-Through y Write-Behind",
+            "Estrategias de invalidación de caché y políticas de desalojo (LRU, LFU)",
+            "Implementación de Rate Limiting y Distributed Locks con Redis"
+          ],
+          "estimated_minutes": 45,
+          "difficulty": "avanzado",
+          "content": null,
+          "image": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        }
+      ]
+    },
+    {
+      "id": "mod_3",
+      "title": "Seguridad Web Avanzada y Blindaje de APIs",
+      "description": "Protege tus aplicaciones contra amenazas modernas implementando flujos de autenticación robustos y mitigando vulnerabilidades críticas.",
+      "icon": "🛡️",
+      "order": 3,
+      "units": [
+        {
+          "id": "mod_3_unit_1",
+          "title": "Autenticación y Autorización Federada (OAuth2 y JWT)",
+          "description": "Diseña e implementa sistemas de identidad seguros utilizando estándares de la industria.",
+          "topics": [
+            "Ciclo de vida y firma segura de JSON Web Tokens (JWT)",
+            "Flujos de OAuth 2.0 y OpenID Connect (OIDC)",
+            "Implementación de Control de Acceso Basado en Roles (RBAC) y Atributos (ABAC)",
+            "Rotación de tokens de refresco y revocación segura"
+          ],
+          "estimated_minutes": 50,
+          "difficulty": "avanzado",
+          "content": null,
+          "image": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        },
+        {
+          "id": "mod_3_unit_2",
+          "title": "Mitigación del OWASP Top 10",
+          "description": "Identifica y neutraliza las vulnerabilidades de seguridad más comunes y peligrosas en aplicaciones web modernas.",
+          "topics": [
+            "Prevención de inyecciones (SQL, NoSQL, Command Injection)",
+            "Seguridad en cabeceras HTTP (CORS, CSP, HSTS, Helmet)",
+            "Protección contra Cross-Site Scripting (XSS) y Cross-Site Request Forgery (CSRF)",
+            "Validación estricta de esquemas de entrada de datos"
+          ],
+          "estimated_minutes": 55,
+          "difficulty": "avanzado",
+          "content": null,
+          "image": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        },
+        {
+          "id": "mod_3_unit_3",
+          "title": "Criptografía Aplicada y Gestión de Secretos",
+          "description": "Protege la información sensible tanto en tránsito como en reposo utilizando técnicas criptográficas modernas.",
+          "topics": [
+            "Hashing seguro de contraseñas con Argon2 y bcrypt",
+            "Cifrado simétrico y asimétrico en Node.js y Python",
+            "Gestión segura de variables de entorno y secretos (AWS Secrets Manager, Vault)",
+            "Auditoría automatizada de dependencias y análisis de vulnerabilidades (Snyk/npm audit)"
+          ],
+          "estimated_minutes": 40,
+          "difficulty": "avanzado",
+          "content": null,
+          "image": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        }
+      ]
+    },
+    {
+      "id": "mod_4",
+      "title": "Testing Avanzado y Estrategias de Calidad de Código",
+      "description": "Asegura la estabilidad y el comportamiento correcto de tu aplicación mediante pruebas automatizadas unitarias, de integración y de extremo a extremo.",
+      "icon": "🧪",
+      "order": 4,
+      "units": [
+        {
+          "id": "mod_4_unit_1",
+          "title": "Pruebas Unitarias y de Integración con Jest",
+          "description": "Escribe pruebas rápidas y confiables para tus módulos aislados e interacciones de componentes en Node.js.",
+          "topics": [
+            "Configuración avanzada de Jest para entornos asíncronos",
+            "Mocking de módulos, funciones y peticiones HTTP",
+            "Estrategias de testing para controladores y servicios de base de datos",
+            "Medición y análisis de cobertura de código (Code Coverage)"
+          ],
+          "estimated_minutes": 45,
+          "difficulty": "avanzado",
+          "content": null,
+          "image": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        },
+        {
+          "id": "mod_4_unit_2",
+          "title": "Pruebas de Extremo a Extremo (E2E) con Cypress",
+          "description": "Valida los flujos de usuario completos simulando interacciones reales en el navegador.",
+          "topics": [
+            "Arquitectura de Cypress y configuración del entorno de pruebas",
+            "Escritura de comandos personalizados y aserciones avanzadas",
+            "Manejo del estado de la aplicación y bases de datos durante pruebas E2E",
+            "Ejecución de Cypress en modo headless para integración continua"
+          ],
+          "estimated_minutes": 50,
+          "difficulty": "avanzado",
+          "content": null,
+          "image": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        },
+        {
+          "id": "mod_4_unit_3",
+          "title": "Test-Driven Development (TDD) y Mocking de Servicios Externos",
+          "description": "Adopta la metodología TDD para diseñar software guiado por pruebas y simular dependencias externas complejas.",
+          "topics": [
+            "Ciclo Red-Green-Refactor en la práctica",
+            "Mocking de APIs de terceros con MSW (Mock Service Worker)",
+            "Pruebas de contratos con Pact para microservicios",
+            "Refactorización segura bajo la protección de una suite de pruebas"
+          ],
+          "estimated_minutes": 55,
+          "difficulty": "avanzado",
+          "content": null,
+          "image": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        }
+      ]
+    },
+    {
+      "id": "mod_5",
+      "title": "Despliegue, CI/CD y Computación en la Nube (AWS/Docker)",
+      "description": "Lleva tus aplicaciones a producción de forma automatizada, segura y escalable utilizando contenedores y servicios cloud de AWS.",
+      "icon": "☁️",
+      "order": 5,
+      "units": [
+        {
+          "id": "mod_5_unit_1",
+          "title": "Contenedores con Docker y Docker Compose",
+          "description": "Empaqueta tus aplicaciones Node.js y Python garantizando la paridad entre los entornos de desarrollo y producción.",
+          "topics": [
+            "Creación de Dockerfiles optimizados (Multi-stage builds)",
+            "Gestión de redes, volúmenes y variables de entorno en Docker",
+            "Orquestación local de servicios múltiples con Docker Compose",
+            "Buenas prácticas de seguridad en imágenes de contenedores"
+          ],
+          "estimated_minutes": 50,
+          "difficulty": "avanzado",
+          "content": null,
+          "image": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        },
+        {
+          "id": "mod_5_unit_2",
+          "title": "Pipelines de CI/CD Automatizados",
+          "description": "Diseña flujos de trabajo automatizados para validar, probar y desplegar tu código con cada commit.",
+          "topics": [
+            "Configuración de pipelines con GitHub Actions o GitLab CI",
+            "Automatización de linters, formateadores y suites de pruebas",
+            "Construcción y publicación automatizada de imágenes en AWS ECR",
+            "Estrategias de despliegue sin tiempo de inactividad (Blue-Green, Canary)"
+          ],
+          "estimated_minutes": 55,
+          "difficulty": "avanzado",
+          "content": null,
+          "image": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        },
+        {
+          "id": "mod_5_unit_3",
+          "title": "Arquitectura Cloud en AWS y Serverless",
+          "description": "Despliega tu infraestructura utilizando servicios gestionados y arquitecturas serverless de alta disponibilidad.",
+          "topics": [
+            "Despliegue de contenedores en AWS ECS con Fargate",
+            "Arquitecturas Serverless con AWS Lambda y API Gateway",
+            "Configuración de bases de datos gestionadas con AWS RDS y DynamoDB",
+            "Aprovisionamiento básico de infraestructura como código (IaC) con AWS CDK o Terraform"
+          ],
+          "estimated_minutes": 60,
+          "difficulty": "avanzado",
+          "content": null,
+          "image": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        },
+        {
+          "id": "mod_5_unit_4",
+          "title": "Monitoreo, Logging y Observabilidad",
+          "description": "Implementa telemetría avanzada para detectar, diagnosticar y solucionar problemas en producción rápidamente.",
+          "topics": [
+            "Centralización de logs con Winston/Pino (Node.js) y CloudWatch",
+            "Monitoreo de rendimiento de aplicaciones (APM) con Datadog o New Relic",
+            "Configuración de alertas basadas en métricas críticas (CPU, Memoria, Latencia)",
+            "Trazabilidad distribuida de peticiones en arquitecturas de microservicios"
+          ],
+          "estimated_minutes": 45,
+          "difficulty": "avanzado",
+          "content": null,
+          "image": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        }
+      ]
+    }
+  ],
+  "id": "f29d8f2e-1a80-4d8c-9972-804a3f5a209d"
+}

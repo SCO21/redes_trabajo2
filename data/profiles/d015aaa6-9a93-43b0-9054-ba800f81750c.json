@@ -1,0 +1,26 @@
+{
+  "student_id": "d015aaa6-9a93-43b0-9054-ba800f81750c",
+  "name": "TestUser",
+  "level": "principiante",
+  "goal": "data_science",
+  "language": "Python",
+  "current_course_id": null,
+  "xp": 190,
+  "badges": [
+    "primer_paso",
+    "quiz_maestro"
+  ],
+  "completed_units": [
+    "test_unit_1"
+  ],
+  "quiz_scores": {
+    "test_unit_1": {
+      "score": 4,
+      "total": 5,
+      "pct": 80,
+      "date": "2026-07-21T04:07:42.523525"
+    }
+  },
+  "created_at": "2026-07-21T04:07:42.516884",
+  "last_active": "2026-07-21T04:07:42.523538"
+}

@@ -1,0 +1,405 @@
+{% extends "base.html" %}
+{% block title %}{{ unit.title }} — {{ course.title }}{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+
+  <!-- ── Breadcrumb + Header ─────────────────────────────────── -->
+  <div class="page-header animate-in">
+    <div class="breadcrumb">
+      <a href="/">Inicio</a> ›
+      <a href="/course/{{ course.id }}">{{ course.title }}</a> ›
+      <span>{{ module.title }}</span>
+    </div>
+    <div class="flex-between" style="flex-wrap:wrap;gap:0.75rem;">
+      <div>
+        <div class="unit-badges">
+          <span class="badge badge-{{ course.level }}">{{ course.level | capitalize }}</span>
+          <span class="badge badge-lang">{{ course.language }}</span>
+          <span class="badge badge-default">⏱ {{ unit.estimated_minutes }} min</span>
+          {% if completed %}<span class="badge badge-success">✓ Completada</span>{% endif %}
+        </div>
+        <h1 class="page-title" style="font-size:1.8rem;">{{ unit.title }}</h1>
+        <p class="page-subtitle">{{ unit.description }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="unit-layout">
+
+    <!-- ── Columna principal: contenido + quiz ───────────────── -->
+    <div class="unit-main">
+
+      <!-- === ESTADO: Sin contenido → Generar === -->
+      {% if not content_html %}
+      <div class="card generate-card animate-in delay-1" id="generateSection">
+        <div class="generate-illustration">🤖</div>
+        <h3>Esta unidad aún no tiene contenido generado</h3>
+        <p>Haz clic en el botón y el agente creará contenido educativo personalizado sobre:</p>
+        <div class="topics-preview">
+          {% for t in unit.topics %}
+          <span class="tag">{{ t }}</span>
+          {% endfor %}
+        </div>
+        {% if llm_available %}
+        <button class="btn btn-primary btn-lg" id="btnGenContent" onclick="generateContent()">
+          ✨ Generar contenido con IA
+        </button>
+        {% else %}
+        <div class="alert-banner warning">
+          <span>⚠️</span>
+          <div>{{ llm_error }} · <a href="/samples">Ver cursos de muestra</a></div>
+        </div>
+        {% endif %}
+        <div class="generate-loading hidden" id="genLoading">
+          <div class="spinner-lg"></div>
+          <p id="genMsg">Generando contenido educativo...</p>
+        </div>
+      </div>
+      {% endif %}
+
+      <!-- === Contenido de la unidad === -->
+      <div class="card content-card animate-in delay-1 {% if not content_html %}hidden{% endif %}" id="contentSection">
+        <div class="content-body" id="contentBody">
+          {{ content_html | safe if content_html else '' }}
+        </div>
+
+        <!-- Imagen IA generada -->
+        <div id="unitImageSection" class="unit-image-section {% if not unit.image %}hidden{% endif %}">
+          {% if unit.image %}
+          <img src="data:{{ unit.image.mime }};base64,{{ unit.image.data }}"
+               alt="Ilustración IA: {{ unit.title }}" class="unit-ai-image"/>
+          {% else %}
+          <img id="unitAIImage" alt="Ilustración IA" class="unit-ai-image" style="display:none"/>
+          {% endif %}
+          <div class="unit-image-caption">✨ Ilustración generada por IA</div>
+        </div>
+
+        <!-- Botón completar unidad -->
+        <div class="content-actions" id="contentActions" {% if not content_html %}style="display:none"{% endif %}>
+          {% if llm_available %}
+          <button class="btn btn-ai-image" id="btnGenImage" onclick="generateImage()" title="Generar ilustración educativa con IA">
+            🎨 Ilustración IA
+          </button>
+          {% endif %}
+          {% if not completed %}
+          <button class="btn btn-success" id="btnComplete" onclick="markComplete()">
+            ✓ Marcar como completada
+          </button>
+          {% else %}
+          <span class="badge badge-success" style="padding:0.6rem 1.2rem;font-size:0.9rem;">✓ Unidad completada</span>
+          {% endif %}
+          <button class="btn btn-primary" id="btnQuiz" onclick="startQuiz()">
+            📝 Tomar quiz →
+          </button>
+        </div>
+      </div>
+
+      <!-- === Quiz Section === -->
+      <div class="card quiz-card hidden animate-in" id="quizSection">
+        <div class="quiz-header">
+          <h3>📝 Quiz: {{ unit.title }}</h3>
+          <p style="color:var(--text-muted);font-size:0.85rem;">Responde todas las preguntas y comprueba tu comprensión</p>
+        </div>
+
+        <div id="quizLoading" class="generate-loading hidden">
+          <div class="spinner-lg"></div>
+          <p>Generando preguntas personalizadas...</p>
+        </div>
+
+        <div id="quizBody"></div>
+
+        <div class="quiz-actions hidden" id="quizActions">
+          <button class="btn btn-primary btn-lg" onclick="submitQuiz()">
+            ✔ Enviar respuestas
+          </button>
+        </div>
+
+        <!-- Resultados -->
+        <div id="quizResults" class="hidden">
+          <hr class="divider"/>
+          <div class="score-display" id="scoreDisplay"></div>
+          <div class="feedback-box" id="feedbackBox"></div>
+          <div id="answerReview"></div>
+          <div class="quiz-nav-actions">
+            <button class="btn btn-secondary" onclick="resetQuiz()">🔄 Intentar de nuevo</button>
+            {% if next_unit %}
+            <a href="/course/{{ course.id }}/unit/{{ next_unit.id }}" class="btn btn-primary">
+              Siguiente unidad →
+            </a>
+            {% else %}
+            <a href="/course/{{ course.id }}" class="btn btn-success">
+              🎉 Ver curso completo
+            </a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /unit-main -->
+
+    <!-- ── Sidebar ───────────────────────────────────────────── -->
+    <aside class="unit-sidebar">
+      <div class="card animate-in delay-2">
+        <h4 style="margin-bottom:1rem;">📋 Temas de esta unidad</h4>
+        <ul class="topics-list">
+          {% for t in unit.topics %}
+          <li>{{ t }}</li>
+          {% endfor %}
+        </ul>
+
+        {% if quiz_score %}
+        <hr class="divider"/>
+        <h4 style="margin-bottom:0.75rem;">🎯 Tu puntaje</h4>
+        <div class="sidebar-score {% if quiz_score.pct >= 80 %}score-high{% elif quiz_score.pct >= 60 %}score-mid{% else %}score-low{% endif %}">
+          {{ quiz_score.pct }}%
+          <span style="font-size:0.75rem;font-weight:400;">{{ quiz_score.score }}/{{ quiz_score.total }}</span>
+        </div>
+        {% endif %}
+
+        <hr class="divider"/>
+        <h4 style="margin-bottom:0.75rem;">🗺 Navegación</h4>
+        <a href="/course/{{ course.id }}" class="sidebar-link">← Volver al curso</a>
+        {% if next_unit %}
+        <a href="/course/{{ course.id }}/unit/{{ next_unit.id }}" class="sidebar-link next-link">
+          {{ next_unit.title }} →
+        </a>
+        {% endif %}
+      </div>
+    </aside>
+
+  </div><!-- /unit-layout -->
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const COURSE_ID = "{{ course.id }}";
+const UNIT_ID   = "{{ unit.id }}";
+let quizData = null;
+let userAnswers = {};
+
+// ── Generar contenido ────────────────────────────────────────
+async function generateContent() {
+  const btn = document.getElementById('btnGenContent');
+  setLoading(btn, true, '⏳ Generando...');
+  document.getElementById('genLoading').classList.remove('hidden');
+
+  const msgs = [
+    '🧠 Analizando los temas...', '✍️ Redactando el contenido...', '💻 Preparando ejemplos de código...', '🎨 Añadiendo toques finales...'
+  ];
+  let i = 0;
+  const ticker = setInterval(() => {
+    document.getElementById('genMsg').textContent = msgs[i % msgs.length]; i++;
+  }, 2500);
+
+  try {
+    const res = await fetch('/api/generate_content', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ course_id: COURSE_ID, unit_id: UNIT_ID })
+    });
+    const data = await res.json();
+    clearInterval(ticker);
+    if (data.error) { showToast(data.error, 'error'); return; }
+
+    document.getElementById('generateSection').classList.add('hidden');
+    document.getElementById('contentBody').innerHTML = data.content_html;
+    document.getElementById('contentSection').classList.remove('hidden');
+    document.getElementById('contentActions').style.display = '';
+    hljs.highlightAll();
+    showToast('✅ Contenido generado', 'success');
+  } catch(e) {
+    clearInterval(ticker);
+    showToast('Error generando contenido', 'error');
+  } finally {
+    setLoading(btn, false, '✨ Generar contenido con IA');
+    document.getElementById('genLoading').classList.add('hidden');
+  }
+}
+
+// ── Generar imagen IA ────────────────────────────────────────
+async function generateImage() {
+  const btn = document.getElementById('btnGenImage');
+  setLoading(btn, true, '⏳ Generando...');
+  try {
+    const res = await fetch('/api/generate_image', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ course_id: COURSE_ID, unit_id: UNIT_ID })
+    });
+    const data = await res.json();
+    if (data.error) { showToast(data.error, 'error'); return; }
+
+    const section = document.getElementById('unitImageSection');
+    let img = document.getElementById('unitAIImage');
+    if (!img) {
+      img = document.createElement('img');
+      img.id = 'unitAIImage';
+      img.className = 'unit-ai-image';
+      section.insertBefore(img, section.firstChild);
+    }
+    img.src = `data:${data.mime};base64,${data.data}`;
+    img.style.display = '';
+    section.classList.remove('hidden');
+    showToast('🎨 Ilustración generada', 'success');
+  } catch(e) {
+    showToast('Error generando imagen', 'error');
+  } finally {
+    setLoading(btn, false, '🎨 Ilustración IA');
+  }
+}
+
+// ── Completar unidad ─────────────────────────────────────────
+async function markComplete() {
+  try {
+    const res = await fetch('/api/mark_complete', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ unit_id: UNIT_ID })
+    });
+    const data = await res.json();
+    const btn = document.getElementById('btnComplete');
+    if (btn) {
+      btn.outerHTML = '<span class="badge badge-success" style="padding:0.6rem 1.2rem;font-size:0.9rem;">✓ Unidad completada</span>';
+    }
+    showToast(`✓ Unidad completada +${data.badges && data.badges.length ? '🏅' : ''}`, 'success');
+    if (data.badges && data.badges.length) {
+      setTimeout(() => showToast(`🏅 Badge desbloqueado: ${data.badges[data.badges.length-1].name}`, 'info'), 1200);
+    }
+  } catch(e) { showToast('Error marcando unidad', 'error'); }
+}
+
+// ── Quiz ─────────────────────────────────────────────────────
+function startQuiz() {
+  document.getElementById('quizSection').classList.remove('hidden');
+  document.getElementById('quizSection').scrollIntoView({ behavior: 'smooth' });
+  if (!quizData) loadQuiz();
+}
+
+async function loadQuiz() {
+  document.getElementById('quizLoading').classList.remove('hidden');
+  try {
+    const res = await fetch('/api/generate_quiz', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ course_id: COURSE_ID, unit_id: UNIT_ID })
+    });
+    quizData = await res.json();
+    if (quizData.error) { showToast(quizData.error, 'error'); return; }
+    renderQuiz(quizData);
+  } catch(e) { showToast('Error cargando quiz', 'error'); }
+  finally { document.getElementById('quizLoading').classList.add('hidden'); }
+}
+
+function renderQuiz(data) {
+  const body = document.getElementById('quizBody');
+  userAnswers = {};
+  body.innerHTML = '';
+  data.questions.forEach((q, idx) => {
+    const qDiv = document.createElement('div');
+    qDiv.className = 'quiz-question';
+    qDiv.innerHTML = `
+      <div class="q-num">Pregunta ${idx + 1} de ${data.questions.length}</div>
+      <div class="q-text">${q.question}</div>
+      <div class="q-options" id="opts_${q.id}">
+        ${q.options.map((opt, oi) => `
+          <button class="opt-btn" onclick="selectAnswer(${q.id}, ${oi}, this)" data-qi="${q.id}" data-oi="${oi}">
+            <span class="opt-letter">${String.fromCharCode(65+oi)}</span>
+            ${opt}
+          </button>`).join('')}
+      </div>`;
+    body.appendChild(qDiv);
+  });
+  document.getElementById('quizActions').classList.remove('hidden');
+}
+
+function selectAnswer(qid, optIdx, btn) {
+  document.querySelectorAll(`[data-qi="${qid}"]`).forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  userAnswers[qid] = optIdx;
+}
+
+async function submitQuiz() {
+  if (!quizData) return;
+  const total = quizData.questions.length;
+  const answered = Object.keys(userAnswers).length;
+  if (answered < total) {
+    showToast(`Responde ${total - answered} pregunta(s) más`, 'warning');
+    return;
+  }
+
+  const btn = document.querySelector('#quizActions button');
+  setLoading(btn, true, '⏳ Evaluando...');
+
+  try {
+    const res = await fetch('/api/submit_quiz', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ course_id: COURSE_ID, unit_id: UNIT_ID, answers: userAnswers })
+    });
+    const data = await res.json();
+    if (data.error) { showToast(data.error, 'error'); return; }
+    renderResults(data);
+  } catch(e) { showToast('Error enviando respuestas', 'error'); }
+  finally { setLoading(btn, false, '✔ Enviar respuestas'); }
+}
+
+function renderResults(data) {
+  document.getElementById('quizActions').classList.add('hidden');
+  document.getElementById('quizResults').classList.remove('hidden');
+
+  // Score
+  const pct = data.pct;
+  const color = pct >= 80 ? 'var(--accent-green)' : pct >= 60 ? 'var(--accent-cyan)' : '#e74c3c';
+  const emoji = pct >= 80 ? '🏆' : pct >= 60 ? '💪' : '📖';
+  document.getElementById('scoreDisplay').innerHTML = `
+    <div style="text-align:center;padding:1.5rem 0;">
+      <div style="font-size:3.5rem;font-weight:800;color:${color};">${emoji} ${pct}%</div>
+      <div style="color:var(--text-secondary);margin-top:0.3rem;">${data.score} / ${data.total} respuestas correctas · +${data.xp_gained} XP</div>
+    </div>`;
+
+  // Feedback
+  document.getElementById('feedbackBox').innerHTML = `
+    <div class="feedback-text">${data.feedback}</div>`;
+
+  // Review de respuestas
+  const review = document.getElementById('answerReview');
+  review.innerHTML = '<h4 style="margin:1rem 0 0.75rem;">Revisión de respuestas:</h4>';
+  data.results.forEach((r, i) => {
+    const q = quizData.questions[i];
+    const div = document.createElement('div');
+    div.className = `answer-review ${r.correct ? 'correct' : 'wrong'}`;
+    div.innerHTML = `
+      <div class="ar-icon">${r.correct ? '✓' : '✗'}</div>
+      <div>
+        <div class="ar-q">${q.question}</div>
+        ${!r.correct ? `<div class="ar-correct">Respuesta correcta: ${q.options[q.correct]}</div>` : ''}
+        <div class="ar-exp">${r.explanation}</div>
+      </div>`;
+    review.appendChild(div);
+  });
+
+  document.getElementById('quizResults').scrollIntoView({ behavior: 'smooth' });
+  if (pct >= 80) {
+    showToast('🏆 ¡Excelente resultado!', 'success');
+    launchConfetti(70);
+  }
+}
+
+function resetQuiz() {
+  userAnswers = {};
+  document.getElementById('quizResults').classList.add('hidden');
+  document.getElementById('quizActions').classList.remove('hidden');
+  renderQuiz(quizData);
+}
+
+// Resaltar código al cargar
+document.addEventListener('DOMContentLoaded', () => { hljs.highlightAll(); });
+</script>
+{% endblock %}

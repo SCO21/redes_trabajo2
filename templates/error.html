@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Error {{ code }}{% endblock %}
+{% block content %}
+<div class="container" style="text-align:center;padding:4rem 1rem;">
+  <div style="font-size:4rem;margin-bottom:1rem;">{{ '😵' if code == 500 else '🔍' }}</div>
+  <h1 style="font-size:3rem;color:var(--accent-purple);">{{ code }}</h1>
+  <p style="color:var(--text-secondary);font-size:1.1rem;margin-bottom:2rem;">{{ msg }}</p>
+  <a href="/" class="btn btn-primary">← Volver al inicio</a>
+</div>
+{% endblock %}

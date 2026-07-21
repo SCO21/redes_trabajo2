@@ -1,0 +1,408 @@
+{
+  "title": "Python Automation Masterclass: De Cero a Scripting y Automatización de Tareas",
+  "description": "Aprenderás a dominar la lógica de programación en Python para automatizar tareas repetitivas, manipular archivos del sistema y conectar APIs externas. Al finalizar, serás capaz de crear scripts robustos y gestionar tus proyectos profesionalmente con Git y GitHub.",
+  "level": "principiante",
+  "language": "Python",
+  "goal": "automation",
+  "total_weeks": 10,
+  "student_name": "Santiago",
+  "modules": [
+    {
+      "id": "mod_1",
+      "title": "Cimientos de Python: Lógica y Control de Flujo para Automatizar",
+      "description": "Dominarás las bases de la programación en Python y aprenderás a estructurar la lógica necesaria para resolver problemas mediante código eficiente.",
+      "icon": "🐍",
+      "order": 1,
+      "units": [
+        {
+          "id": "mod_1_unit_1",
+          "title": "Variables y Tipos de Datos Esenciales",
+          "description": "Aprenderás a almacenar y manipular información básica en memoria, el primer paso para procesar datos en tus scripts.",
+          "topics": [
+            "Variables y asignación dinámica",
+            "Tipos de datos: strings, enteros, flotantes y booleanos",
+            "Operadores aritméticos y de comparación",
+            "Conversión de tipos de datos (casting)",
+            "Creación de un script interactivo de saludo y cálculo básico"
+          ],
+          "estimated_minutes": 40,
+          "difficulty": "básico",
+          "content": "¡Hola, Santiago! Qué alegría tenerte aquí. Estás a punto de dar el paso más importante en tu camino hacia la automatización. Todo gran script, desde un bot que descarga reportes hasta un sistema de alerta en la nube, se construye con los mismos ladrillos básicos que aprenderás hoy. \n\nPrepárate un buen café o té, abre tu editor de código y concéntrate. Vamos a dominar los cimientos de Python.\n\n---\n\n## 🎯 ¿Por qué importa esto?\n\nEn el mundo de la automatización, tu script necesita interactuar con el entorno: leer nombres de archivos, calcular tiempos de ejecución, decidir si un servidor está caído o procesar presupuestos. Esta técnica te permitirá capturar datos del mundo real, transformarlos mediante operaciones matemáticas y lógicas, y tomar decisiones automáticas en milisegundos, ahorrándote horas de trabajo manual.\n\n---\n\n## 🔑 Conceptos Fundamentales\n\n### 1. Variables y Asignación Dinámica: Tus contenedores de información\nImagina que una variable es una caja con una etiqueta adhesiva en el exterior. Tú decides qué meter en la caja (un número, un texto, un valor de verdadero/falso) y le pegas una etiqueta para recordar qué hay dentro.\n\nEn otros lenguajes de programación antiguos, tenías que decirle a la computadora de qué tipo era la caja antes de usarla. En Python no. Python es inteligente y utiliza **asignación dinámica**. Esto significa que la variable se adapta automáticamente al tipo de dato que le guardes en el momento de la asignación (usando el signo `=`).\n\n*   **Error común a evitar:** Confundir el signo `=` con igualdad matemática. En programación, `=` significa \"asigna lo que está a la derecha dentro de la variable que está a la izquierda\". Si escribes `10 = limite`, Python arrojará un error de sintaxis (`SyntaxError`).\n\n### 2. Tipos de Datos Esenciales: La materia prima\nPara automatizar con éxito, debes entender los cuatro tipos de datos que usarás el 95% del tiempo:\n\n*   **Strings (Cadenas de texto - `str`):** Texto plano encerrado entre comillas simples (`'...'`) o dobles (`\"...\"`). Ejemplo: `\"Santiago\"` o `\"servidor_01\"`.\n*   **Integers (Enteros - `int`):** Números completos sin decimales, positivos o negativos. Ejemplo: `5`, `-100`, `0`. Ideales para contar iteraciones o ciclos.\n*   **Floats (Decimales - `float`):** Números con punto decimal. Ejemplo: `19.99`, `0.5`. Esenciales para cálculos financieros o porcentajes de uso de CPU.\n*   **Booleans (Booleanos - `bool`):** Solo pueden ser `True` (Verdadero) o `False` (Falso). Nota que en Python la primera letra **siempre** va en mayúscula. Son el interruptor de encendido/apagado de tus decisiones.\n\n### 3. Operadores: El motor de cálculo y comparación\nUna vez que tienes datos, necesitas hacer algo con ellos.\n\n*   **Operadores Aritméticos:** Permiten hacer cálculos.\n    *   Suma (`+`), Resta (`-`), Multiplicación (`*`), División (`/`).\n    *   División entera (`//`): Devuelve solo la parte entera del resultado.\n    *   Módulo (`%`): Devuelve el residuo de una división (útil para saber si un número es par o impar).\n    *   Exponente (`**`): Eleva un número a la potencia de otro.\n*   **Operadores de Comparación:** Comparan dos valores y devuelven un booleano (`True` o `False`).\n    *   Igual a (`==`), Diferente de (`!=`), Mayor que (`>`), Menor que (`<`), Mayor o igual (`>=`), Menor o igual (`<=`).\n\n### 4. Conversión de Tipos de Datos (Casting): El traductor universal\nPor defecto, cuando pides datos al usuario usando la función `input()`, Python siempre los recibe como texto (String). Si el usuario escribe `25`, Python ve `\"25\"`. No puedes multiplicar `\"25\"` por 2 directamente de forma matemática.\n\nPara solucionar esto, usamos el **casting** para transformar un tipo de dato en otro:\n*   `int(\"25\")` convierte el texto a número entero `25`.\n*   `float(\"10.5\")` convierte el texto a decimal `10.5`.\n*   `str(100)` convierte el número a texto `\"100\"`.\n\n*   **Error común a evitar:** Intentar convertir texto no numérico. Si intentas hacer `int(\"Santiago\")`, Python lanzará un error de valor (`ValueError`) porque no puede transformar letras en números.\n\n---\n\n## 💻 En la Práctica — Código\n\nVamos a ver esto en acción. Lee detenidamente los comentarios en el código para entender el flujo.\n\n### Ejemplo 1: Creación de variables y detección de tipos automáticamente\n\n```python\n# 1. Creamos variables de distintos tipos\nnombre_herramienta = \"Python Automation\"  # String\nversion_actual = 3  # Integer\nporcentaje_eficiencia = 99.9  # Float\nesta_activo = True  # Boolean\n\n# 2. Imprimimos los valores y usamos la función type() para ver qué detectó Python\nprint(\"--- Verificación de Tipos de Datos ---\")\nprint(\"Herramienta:\", nombre_herramienta, \"| Tipo:\", type(nombre_herramienta))\nprint(\"Versión:\", version_actual, \"| Tipo:\", type(version_actual))\nprint(\"Eficiencia:\", porcentaje_eficiencia, \"% | Tipo:\", type(porcentaje_eficiencia))\nprint(\"¿Está activo?:\", esta_activo, \"| Tipo:\", type(esta_activo))\n```\n\n**Output esperado en consola:**\n```text\n--- Verificación de Tipos de Datos ---\nHerramienta: Python Automation | Tipo: <class 'str'>\nVersión: 3 | Tipo: <class 'int'>\nEficiencia: 99.9 % | Tipo: <class 'float'>\n¿Está activo?: True | Tipo: <class 'bool'>\n```\n\n---\n\n### Ejemplo 2: Operadores y el \"Peligro\" del Input sin Casting\n\n```python\n# Solicitamos datos al usuario\nnumero_tareas_texto = input(\"¿Cuántas tareas automatizaste hoy?: \")\n\n# Demostración del peligro: ¿Qué pasa si multiplicamos un String?\n# Si el usuario ingresa 5, queremos saber el doble. Mira lo que pasa sin casting:\nduplicado_incorrecto = numero_tareas_texto * 2\nprint(\"\\nMultiplicación sin casting (Trata el dato como texto):\", duplicado_incorrecto)\n\n# La solución correcta: Aplicar casting a entero (int)\nnumero_tareas_entero = int(numero_tareas_texto)\nduplicado_correcto = numero_tareas_entero * 2\nprint(\"Multiplicación con casting (Matemática real):\", duplicado_correcto)\n\n# Comparación lógica: ¿Cumplimos la meta de más de 3 tareas?\nmeta_cumplida = numero_tareas_entero > 3\nprint(\"¿Cumpliste la meta de más de 3 tareas?:\", meta_cumplida)\n```\n\n**Output esperado en consola (si el usuario ingresa `5`):**\n```text\n¿Cuántas tareas automatizaste hoy?: 5\n\nMultiplicación sin casting (Trata el dato como texto): 55\nMultiplicación con casting (Matemática real): 10\n¿Cumpliste la meta de más de 3 tareas?: True\n```\n\n---\n\n## 🧩 Caso de Uso Real\n\n**Mini-Proyecto: Calculador de Costos de Servidores y Alerta de Presupuesto**\n\nImagina que trabajas en el área de TI o DevOps y necesitas crear un script interactivo para que tu equipo calcule rápidamente el costo mensual proyectado de un servidor en la nube (AWS/Azure) y determine si se pasa del presupuesto asignado.\n\n```python\nprint(\"==================================================\")\nprint(\"   SISTEMA DE CONTROL DE COSTOS DE SERVIDORES     \")\nprint(\"==================================================\")\n\n# 1. Entrada de datos (Interacción con el usuario)\nnombre_servidor = input(\"Ingrese el nombre del servidor: \")\ncosto_por_hora = float(input(\"Costo de la instancia por hora (USD): \"))\nhoras_activas_mes = int(input(\"Horas proyectadas de uso al mes: \"))\npresupuesto_limite = float(input(\"Ingrese el presupuesto límite mensual (USD): \"))\n\n# 2. Procesamiento de datos (Operaciones aritméticas)\ncosto_total_mes = costo_por_hora * horas_activas_mes\n\n# 3. Toma de decisión lógica (Operadores de comparación)\n# Evaluamos si el costo calculado supera el límite establecido\nsupera_presupuesto = costo_total_mes > presupuesto_limite\n\n# 4. Salida de resultados estructurada\nprint(\"\\n================ RESUMEN DE COSTOS ================\")\nprint(\"Servidor Evaluado:      \", nombre_servidor.upper())\nprint(\"Costo Proyectado al Mes:\", costo_total_mes, \"USD\")\nprint(\"Presupuesto Límite:     \", presupuesto_limite, \"USD\")\nprint(\"--------------------------------------------------\")\nprint(\"¿Alerta de sobrecosto?: \", supera_presupuesto)\nprint(\"==================================================\")\n```\n\n**Ejemplo de ejecución en consola:**\n```text\n==================================================\n   SISTEMA DE CONTROL DE COSTOS DE SERVIDORES     \n==================================================\nIngrese el nombre del servidor: bd-produccion\nCosto de la instancia por hora (USD): 1.25\nHoras proyectadas de uso al mes: 720\nIngrese el presupuesto límite mensual (USD): 800.00\n\n================ RESUMEN DE COSTOS ================\nServidor Evaluado:       BD-PRODUCCION\nCosto Proyectado al Mes: 900.0 USD\nPresupuesto Límite:      800.0 USD\n--------------------------------------------------\n¿Alerta de sobrecosto?:  True\n==================================================\n```\n\n---\n\n## 💡 Puntos Clave\n\n1.  **Asignación dinámica:** Python define el tipo de variable en el momento que le asignas un valor; no necesitas declararlo previamente.\n2.  **La trampa del `input()`:** Todo lo que ingresa a través de `input()` es un String. Siempre debes convertirlo (`int()`, `float()`) si vas a realizar cálculos matemáticos.\n3.  **Los Booleanos mandan en la automatización:** Valores como `True` o `False` permiten que tu código decida si continúa un proceso o se detiene.\n4.  **Operador de asignación vs comparación:** `=` es para guardar datos; `==` es para comparar si dos cosas son iguales.\n5.  **Sensibilidad a mayúsculas:** Python distingue entre mayúsculas y minúsculas (`servidor` y `Servidor` son dos variables completamente distintas).\n\n---\n\n## 🎯 Reto Personal\n\n¡Es hora de escribir código por tu cuenta, Santiago! Realiza los siguientes ejercicios para consolidar lo aprendido.\n\n### Reto 1: Calculadora de Tiempo Ahorrado por Automatización\nEscribe un script que le pregunte al usuario:\n1. El nombre de la tarea que automatizó.\n2. Cuántos minutos tardaba en hacerla manualmente.\n3. Cuántas veces al mes realiza esa tarea.\n\n**Tu script debe calcular:**\n* El tiempo total en minutos que perdía al mes.\n* El equivalente de ese tiempo en **horas** (pista: divide los minutos entre 60 usando división decimal).\n* Imprimir un mensaje amigable felicitándolo por el ahorro de tiempo.\n\n### Reto 2: Verificador de Robustez de Contraseñas de Sistemas\nCrea un script que reciba una contraseña propuesta para un script de automatización y verifique si cumple con la longitud mínima de seguridad.\n* Pide al usuario que ingrese una contraseña.\n* Calcula su longitud usando la función `len(tu_variable_password)`.\n* Compara si la longitud es **mayor o igual a 8 caracteres**.\n* Muestra en pantalla un valor booleano (`True` o `False`) que indique si la contraseña es segura.\n\n---\n\nSantiago, dominar el manejo de variables y la conversión de datos es como aprender a controlar la gravedad antes de construir un rascacielos. ¡Completa estos retos y estarás listo para dar el salto hacia las estructuras de decisión complejas en la siguiente lección!",
+          "image": null,
+          "quiz": {
+            "questions": [
+              {
+                "id": 1,
+                "type": "multiple_choice",
+                "question": "En Python, ¿qué significa que el lenguaje tenga \"tipado dinámico\" al trabajar con variables?",
+                "options": [
+                  "Que las variables pueden cambiar de tipo de datos durante la ejecución del programa sin necesidad de declararlo previamente.",
+                  "Que el tipo de una variable debe declararse explícitamente antes de asignarle un valor.",
+                  "Que las variables solo pueden almacenar números y no texto.",
+                  "Que una vez que se asigna un tipo de dato a una variable, este no puede modificarse jamás."
+                ],
+                "correct": 0,
+                "explanation": "El tipado dinámico en Python significa que el tipo de dato se asocia al valor y no a la variable en sí. Por ello, una variable puede comenzar guardando un número entero y luego reasignarse para guardar un texto sin generar errores."
+              },
+              {
+                "id": 2,
+                "type": "multiple_choice",
+                "question": "Si recibes un dato del usuario a través de la función input(), ¿cuál es su tipo de dato por defecto y cómo lo convertirías a un número decimal (flotante)?",
+                "options": [
+                  "Es un entero (int) y se convierte usando float().",
+                  "Es un texto (str) y se convierte usando float().",
+                  "Es un texto (str) y se convierte usando int().",
+                  "Es un booleano (bool) y se convierte usando str()."
+                ],
+                "correct": 1,
+                "explanation": "La función input() siempre devuelve una cadena de texto (str). Para poder realizar operaciones matemáticas con decimales con ese valor, se debe realizar una conversión de tipo (casting) utilizando la función float()."
+              },
+              {
+                "id": 3,
+                "type": "multiple_choice",
+                "question": "¿Cuál será el resultado de ejecutar el siguiente código en Python?\n\nx = 10\ny = \"10\"\nresultado = (x == int(y)) and (x > 5)\nprint(resultado)",
+                "options": [
+                  "True",
+                  "False",
+                  "TypeError",
+                  "None"
+                ],
+                "correct": 0,
+                "explanation": "int(y) convierte la cadena \"10\" en el entero 10. La primera comparación (10 == 10) es True. La segunda comparación (10 > 5) también es True. Al usar el operador lógico 'and', True and True da como resultado final True."
+              },
+              {
+                "id": 4,
+                "type": "true_false",
+                "question": "En Python, el operador de división simple (/) siempre devuelve un número de tipo flotante (float), incluso si los números se dividen de forma exacta (por ejemplo, 4 / 2).",
+                "options": [
+                  "Verdadero",
+                  "Falso"
+                ],
+                "correct": 0,
+                "explanation": "Es Verdadero. En Python 3, el operador '/' realiza una división real y siempre produce un float (4 / 2 resulta en 2.0). Si se desea una división entera que descarte los decimales y devuelva un entero, se debe usar el operador '//'."
+              },
+              {
+                "id": 5,
+                "type": "multiple_choice",
+                "question": "Imagina que estás creando un script interactivo que pide el año de nacimiento del usuario para calcular su edad aproximada en el año 2026. ¿Cuál de las siguientes opciones realiza esta tarea correctamente sin generar errores de tipo?",
+                "options": [
+                  "nacimiento = input(\"¿En qué año naciste? \")\nedad = 2026 - int(nacimiento)\nprint(\"En 2026 tendrás \" + str(edad) + \" años\")",
+                  "nacimiento = input(\"¿En qué año naciste? \")\nedad = 2026 - nacimiento\nprint(\"En 2026 tendrás \" + edad + \" años\")",
+                  "nacimiento = int(input(\"¿En qué año naciste? \"))\nedad = 2026 - nacimiento\nprint(\"En 2026 tendrás \" + edad + \" años\")",
+                  "nacimiento = float(input(\"¿En qué año naciste? \"))\nedad = 2026 - nacimiento\nprint(\"En 2026 tendrás \" + edad + \" años\")"
+                ],
+                "correct": 0,
+                "explanation": "La primera opción es la correcta porque convierte la entrada de texto 'nacimiento' a entero para poder restarla matemáticamente. Luego, convierte el resultado numérico 'edad' de vuelta a texto (str) para poder concatenarlo con el operador '+' sin generar un TypeError."
+              }
+            ]
+          },
+          "completed": false,
+          "score": 60
+        },
+        {
+          "id": "mod_1_unit_2",
+          "title": "Estructuras de Control y Decisiones",
+          "description": "Aprenderás a hacer que tus scripts tomen decisiones automáticas y repitan tareas de forma inteligente según las condiciones del entorno.",
+          "topics": [
+            "Condicionales if, elif y else",
+            "Operadores lógicos (and, or, not)",
+            "Bucles for y procesamiento de secuencias",
+            "Bucles while y control de flujo con break y continue",
+            "Script para filtrar y clasificar datos automáticamente"
+          ],
+          "estimated_minutes": 45,
+          "difficulty": "básico",
+          "content": "¡Hola, Santiago! Qué alegría tenerte aquí. Estás a punto de dar el paso más importante en tu camino hacia la automatización. Hasta ahora, has visto a Python como una herramienta interactiva, pero hoy vas a aprender a darle \"cerebro\" a tus scripts. \n\nEn esta unidad, aprenderás a hacer que tu código tome decisiones por sí solo y procese miles de datos en segundos. Esta es la verdadera esencia de un *Automation Master*. ¡Empecemos!\n\n---\n\n## 🎯 ¿Por qué importa esto?\n\nSantiago, imagina tener que revisar manualmente 5,000 filas de un reporte de Excel para buscar errores o verificar si un servidor se ha caído cada 5 minutos. Sería un trabajo agotador y propenso a errores humanos. \n\nDominar la lógica y el control de flujo te permitirá delegar estas tareas aburridas a Python: tu script podrá evaluar condiciones en milisegundos, decidir qué archivos mover, cuáles ignorar y cuándo detenerse, trabajando para ti las 24 horas del día.\n\n---\n\n## 🔑 Conceptos Fundamentales\n\n### 1. Condicionales (`if`, `elif`, `else`) y Operadores Lógicos\nImagina que los condicionales son como los desvíos en una carretera. Dependiendo de una señal (la condición), tu script tomará un camino u otro.\n\n*   **`if` (Si...):** Es la condición inicial. Si es verdadera (`True`), el código de adentro se ejecuta.\n*   **`elif` (De lo contrario, si...):** Permite evaluar múltiples condiciones en orden si la anterior fue falsa. Puedes tener tantos `elif` como necesites.\n*   **`else` (De lo contrario):** El camino por defecto si ninguna de las condiciones anteriores se cumplió.\n\nPara refinar estas decisiones, usamos **operadores lógicos**:\n*   **`and`**: Devuelve `True` solo si **ambas** condiciones son verdaderas.\n*   **`or`**: Devuelve `True` si al menos **una** de las condiciones es verdadera.\n*   **`not`**: Invierte el valor booleano (lo que es `True` lo hace `False` y viceversa).\n\n⚠️ **Error Común de Principiante:** Confundir el operador de asignación `=` (para guardar variables) con el operador de comparación `==` (para preguntar si algo es igual a otra cosa). Recuerda: `x = 10` asigna, `x == 10` compara.\n\n### 2. El Bucle `for` (Procesamiento de Secuencias)\nEl bucle `for` es tu mejor aliado para la automatización masiva. Su función es recorrer (iterar) una secuencia de elementos (como una lista de correos, nombres de archivos o números) y aplicar las mismas instrucciones a cada uno de ellos, de principio a fin.\n\nPiensa en él como una cinta transportadora de una fábrica: toma un objeto, lo procesa, lo deja pasar y toma el siguiente de forma automática.\n\n### 3. El Bucle `while` y el Control de Flujo (`break` y `continue`)\nA diferencia de `for`, que sabe exactamente cuántas veces iterar, el bucle `while` se ejecuta de forma indefinida **mientras** una condición sea verdadera. Es ideal para tareas como \"monitorear un servidor hasta que responda\" o \"reintentar una descarga si falla\".\n\nPara controlar estos bucles con precisión de cirujano, usamos:\n*   **`break`**: Rompe el bucle inmediatamente y sale de él, sin importar si la condición sigue siendo verdadera.\n*   **`continue`**: Salta el resto del código de la iteración *actual* y pasa directamente a la siguiente vuelta del bucle.\n\n⚠️ **Error Común de Principiante:** Crear un \"bucle infinito\" con `while` al olvidar actualizar la variable de control dentro del bucle. Si tu condición nunca se vuelve falsa y no usas un `break`, tu programa se colgará consumiendo recursos.\n\n---\n\n## 💻 En la Práctica — Código\n\nVamos a ver cómo se traduce esto en código real y progresivo. Te recomiendo escribir estos bloques en tu editor de código, Santiago.\n\n### Ejemplo 1: El evaluador de espacio en disco (Condicionales + Operadores)\nEste script simula un sistema que verifica el almacenamiento de un servidor y decide si enviar una alerta urgente.\n\n```python\n# Variables que simulan el estado del servidor\nespacio_disponible_gb = 15\nservidor_critico = True\n\n# Tomamos decisiones basadas en las variables\nif espacio_disponible_gb < 10 and servidor_critico:\n    print(\"🚨 ALERTA CRÍTICA: ¡Espacio extremadamente bajo en servidor principal!\")\nelif espacio_disponible_gb < 20 or servidor_critico:\n    print(\"⚠️ ADVERTENCIA: El espacio está bajando. Monitorear de cerca.\")\nelse:\n    print(\"✅ Todo en orden: El servidor tiene suficiente espacio.\")\n```\n\n**Output esperado:**\n```text\n⚠️ ADVERTENCIA: El espacio está bajando. Monitorear de cerca.\n```\n\n---\n\n### Ejemplo 2: Filtrado de archivos por extensión (Bucle `for`)\nImagina que descargas cientos de archivos y necesitas identificar rápidamente cuáles son imágenes `.png` para moverlas a otra carpeta.\n\n```python\n# Lista de archivos simulada\narchivos_recibidos = [\"reporte.pdf\", \"foto_perfil.png\", \"datos.csv\", \"banner_web.png\", \"script.py\"]\n\nprint(\"Iniciando escaneo de archivos...\")\n\n# Procesamos cada archivo uno por uno\nfor archivo in archivos_recibidos:\n    if archivo.endswith(\".png\"):\n        print(f\"📸 Imagen detectada: {archivo} -> Enviar a carpeta 'Imágenes'\")\n    else:\n        print(f\"📄 Archivo omitido: {archivo}\")\n\nprint(\"¡Escaneo completado exitosamente!\")\n```\n\n**Output esperado:**\n```text\nIniciando escaneo de archivos...\n📄 Archivo omitido: reporte.pdf\n📸 Imagen detectada: foto_perfil.png -> Enviar a carpeta 'Imágenes'\n📄 Archivo omitido: datos.csv\n📸 Imagen detectada: banner_web.png -> Enviar a carpeta 'Imágenes'\n📄 Archivo omitido: script.py\n¡Escaneo completado exitosamente!\n```\n\n---\n\n### Ejemplo 3: Reintentos de conexión con límite (Bucle `while` + `break`)\nEn automatización, las conexiones de red fallan. Este script simula un sistema que intenta conectarse a una base de datos hasta 5 veces antes de rendirse.\n\n```python\nintento_actual = 1\nmax_intentos = 5\nconexion_exitosa = False # Simula si logramos conectarnos\n\nprint(\"Iniciando conexión con el servidor...\")\n\nwhile intento_actual <= max_intentos:\n    print(f\"Intento {intento_actual} de {max_intentos}...\")\n    \n    # Simulemos que en el intento 3 la conexión mágicamente funciona\n    if intento_actual == 3:\n        conexion_exitosa = True\n        \n    if conexion_exitosa:\n        print(\"🔌 ¡Conexión establecida con éxito!\")\n        break # Rompemos el bucle inmediatamente, no necesitamos más intentos\n        \n    intento_actual += 1 # Incremento crucial para evitar bucle infinito\n\nelse:\n    # Este bloque else se ejecuta solo si el bucle while terminó sin un 'break'\n    print(\"❌ Error: No se pudo establecer conexión. Límite de intentos alcanzado.\")\n```\n\n**Output esperado:**\n```text\nIniciando conexión con el servidor...\nIntento 1 de 5...\nIntento 2 de 5...\nIntento 3 de 5...\n🔌 ¡Conexión establecida con éxito!\n```\n\n---\n\n## 🧩 Caso de Uso Real\n\n### Script de Clasificación y Filtrado Automático de Logs\n\nSantiago, este es un mini-proyecto real. Los servidores generan archivos de registro (\"logs\") constantemente. Tu tarea es crear un script que procese una lista de logs simulada. \n\n**Reglas de negocio del script:**\n1. Debe ignorar los registros de tipo `INFO` (no queremos llenar la pantalla de ruido).\n2. Debe clasificar y alertar sobre registros `WARNING` y `ERROR`.\n3. Si encuentra un registro `CRITICAL`, debe detener inmediatamente el procesamiento (`break`) para que un humano intervenga, ya que el sistema podría estar cayéndose.\n\n```python\n# Base de datos simulada de logs del servidor\nregistros_log = [\n    \"INFO: Usuario 'Santiago' inició sesión correctamente.\",\n    \"INFO: Base de datos optimizada en 12ms.\",\n    \"WARNING: Uso de memoria RAM al 85%.\",\n    \"INFO: Actualización de caché completada.\",\n    \"ERROR: Error al enviar correo de notificación.\",\n    \"CRITICAL: ¡Fallo de hardware en disco sector 4!\",\n    \"WARNING: Intento de acceso no autorizado detectado.\" # Este no debería procesarse si el crítico detiene el script\n]\n\nprint(\"=== INICIANDO ANALIZADOR DE LOGS AUTOMÁTICO ===\")\n\nfor log in registros_log:\n    # Usamos continue para ignorar información irrelevante\n    if \"INFO\" in log:\n        continue \n        \n    # Si encontramos una amenaza crítica, detenemos todo\n    if \"CRITICAL\" in log:\n        print(f\"\\n🚨 [EMERGENCIA] Se detiene el análisis: {log}\")\n        print(\"Notificando al Administrador de Sistemas vía SMS urgente...\")\n        break\n        \n    # Clasificación de alertas estándar\n    if \"WARNING\" in log:\n        print(f\"⚠️ [ALERTA] {log}\")\n    elif \"ERROR\" in log:\n        print(f\"❌ [ERROR] {log}\")\n\nprint(\"\\n=== ANÁLISIS FINALIZADO ===\")\n```\n\n**Output esperado:**\n```text\n=== INICIANDO ANALIZADOR DE LOGS AUTOMÁTICO ===\n⚠️ [ALERTA] WARNING: Uso de memoria RAM al 85%.\n❌ [ERROR] ERROR: Error al enviar correo de notificación.\n\n🚨 [EMERGENCIA] Se detiene el análisis: CRITICAL: ¡Fallo de hardware en disco sector 4!\nNotificando al Administrador de Sistemas vía SMS urgente...\n\n=== ANÁLISIS FINALIZADO ===\n```\n\n---\n\n## 💡 Puntos Clave\n\n*   La **indentación** (los 4 espacios de sangría) en Python no es estética; es obligatoria para decirle al intérprete qué código pertenece a qué bloque.\n*   Usa `if` para la primera condición, `elif` para opciones intermedias excluyentes y `else` para atrapar todo lo demás.\n*   El operador `and` requiere que ambas partes sean `True`; el `or` se conforma con que una sola lo sea.\n*   Usa un bucle `for` cuando conozcas de antemano el tamaño de la secuencia a procesar (ej. una lista de archivos).\n*   Usa un bucle `while` para procesos basados en condiciones continuas o indeterminadas.\n*   `continue` salta al siguiente elemento; `break` destruye el bucle por completo.\n\n---\n\n## 🎯 Reto Personal\n\n¡Es hora de ensuciarse las manos, Santiago! Te propongo un reto para consolidar lo aprendido.\n\n### El Filtro Inteligente de Correos de Spam\nCrea un script que procese una lista de correos electrónicos. Tu script debe:\n1.  Ignorar (con `continue`) los correos que estén vacíos (un string vacío `\"\"`).\n2.  Clasificar como `\"SPAM\"` si el asunto contiene la palabra \"oferta\", \"ganaste\" o \"dinero\".\n3.  Si el asunto contiene la palabra `\"VIRUS\"`, el script debe detenerse inmediatamente (`break`) por seguridad nacional de tu computadora.\n4.  Cualquier otro correo debe clasificarse como `\"Bandeja de Entrada\"`.\n\n**Pistas:**\n*   Crea una lista llamada `correos = [\"Reunión de equipo\", \"¡Ganaste un iPhone!\", \"\", \"Actualización de proyecto\", \"PELIGRO: VIRUS DETECTADO\", \"Oferta exclusiva de viajes\"]`.\n*   Usa el método `.lower()` en el string para que no importe si escriben \"Oferta\" u \"oferta\" (ej. `if \"oferta\" in correo.lower():`).\n\n---\n\nSantiago, estás construyendo los cimientos de tu libertad digital. Cada línea de lógica que dominas hoy es una hora de trabajo manual que te ahorrarás mañana. ¡Sigue adelante, vas por un excelente camino para convertirte en un maestro de la automatización!",
+          "image": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        },
+        {
+          "id": "mod_1_unit_3",
+          "title": "Funciones y Modularización del Código",
+          "description": "Aprenderás a empaquetar tu código en bloques reutilizables para evitar la duplicación y escribir scripts limpios y mantenibles.",
+          "topics": [
+            "Definición y llamada de funciones con def",
+            "Parámetros, argumentos y valores por defecto",
+            "Retorno de valores y ámbito de variables (scope)",
+            "Importación de módulos estándar de Python",
+            "Creación de una librería propia de herramientas de automatización"
+          ],
+          "estimated_minutes": 50,
+          "difficulty": "básico",
+          "content": null,
+          "image": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        }
+      ]
+    },
+    {
+      "id": "mod_2",
+      "title": "El Poder de Git: Control de Versiones para tus Scripts",
+      "description": "Aprenderás a rastrear los cambios en tu código, colaborar con otros y respaldar tus scripts de automatización de manera profesional.",
+      "icon": "🐙",
+      "order": 2,
+      "units": [
+        {
+          "id": "mod_2_unit_1",
+          "title": "Introducción a Git y Control de Versiones Local",
+          "description": "Aprenderás a inicializar repositorios y registrar el historial de cambios de tus scripts de forma local.",
+          "topics": [
+            "Conceptos de control de versiones y arquitectura de Git",
+            "Configuración inicial de Git en tu máquina",
+            "Ciclo de vida de los archivos: git status, add y commit",
+            "Visualización del historial con git log",
+            "Práctica de recuperación de versiones anteriores de un script"
+          ],
+          "estimated_minutes": 35,
+          "difficulty": "básico",
+          "content": null,
+          "image": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        },
+        {
+          "id": "mod_2_unit_2",
+          "title": "Trabajo Colaborativo y Remoto con GitHub",
+          "description": "Aprenderás a conectar tu entorno local con la nube para respaldar tus herramientas y colaborar con la comunidad.",
+          "topics": [
+            "Creación y configuración de una cuenta en GitHub",
+            "Conexión remota mediante llaves SSH o tokens",
+            "Comandos esenciales: git push, git pull y git clone",
+            "Concepto básico de ramas (branches) para experimentar",
+            "Publicación de tu primer script de automatización en GitHub"
+          ],
+          "estimated_minutes": 45,
+          "difficulty": "intermedio",
+          "content": null,
+          "image": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        },
+        {
+          "id": "mod_2_unit_3",
+          "title": "Buenas Prácticas en la Gestión de Repositorios",
+          "description": "Aprenderás a mantener tus repositorios limpios, seguros y bien documentados para el mundo profesional.",
+          "topics": [
+            "Uso del archivo .gitignore para excluir archivos temporales o sensibles",
+            "Redacción de documentación efectiva con archivos README.md",
+            "Estrategias de commits claros y descriptivos",
+            "Uso de tags para versionar tus scripts",
+            "Auditoría de un repositorio propio para asegurar buenas prácticas"
+          ],
+          "estimated_minutes": 30,
+          "difficulty": "básico",
+          "content": null,
+          "image": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        }
+      ]
+    },
+    {
+      "id": "mod_3",
+      "title": "Conquistando el Sistema de Archivos con Python",
+      "description": "Aprenderás a manipular carpetas, leer y escribir archivos de diversos formatos y automatizar tareas de mantenimiento del sistema.",
+      "icon": "📂",
+      "order": 3,
+      "units": [
+        {
+          "id": "mod_3_unit_1",
+          "title": "Manipulación de Archivos de Texto y CSV",
+          "description": "Aprenderás a extraer, procesar y guardar información estructurada y no estructurada directamente desde el disco duro.",
+          "topics": [
+            "Lectura y escritura de archivos de texto con open()",
+            "Uso seguro de Context Managers (sentencia with)",
+            "Procesamiento de archivos CSV con el módulo nativo csv",
+            "Búsqueda y reemplazo de patrones de texto simples",
+            "Script para generar reportes automatizados en formato CSV"
+          ],
+          "estimated_minutes": 45,
+          "difficulty": "intermedio",
+          "content": null,
+          "image": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        },
+        {
+          "id": "mod_3_unit_2",
+          "title": "Gestión de Directorios y Rutas del Sistema",
+          "description": "Aprenderás a navegar por el sistema de archivos de cualquier sistema operativo y a organizar carpetas de forma masiva.",
+          "topics": [
+            "Uso de la librería moderna pathlib para manejar rutas",
+            "Creación, renombrado y eliminación de directorios con Python",
+            "Listado y filtrado de archivos por extensión",
+            "Diferencias entre rutas absolutas y relativas",
+            "Desarrollo de un script organizador automático de la carpeta de Descargas"
+          ],
+          "estimated_minutes": 50,
+          "difficulty": "intermedio",
+          "content": null,
+          "image": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        },
+        {
+          "id": "mod_3_unit_3",
+          "title": "Automatización de Copias de Seguridad y Tareas del Sistema",
+          "description": "Aprenderás a interactuar con funciones avanzadas del sistema operativo para mover grandes volúmenes de datos de forma segura.",
+          "topics": [
+            "Uso de la librería shutil para copiar y mover archivos",
+            "Compresión y descompresión de archivos ZIP de forma automática",
+            "Ejecución de comandos del sistema con el módulo subprocess",
+            "Manejo de excepciones al interactuar con el disco duro",
+            "Script de respaldo (backup) programable y comprimido de carpetas críticas"
+          ],
+          "estimated_minutes": 55,
+          "difficulty": "intermedio",
+          "content": null,
+          "image": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        }
+      ]
+    },
+    {
+      "id": "mod_4",
+      "title": "Conectando con el Mundo: Consumo de APIs y Web Scraping",
+      "description": "Aprenderás a conectar tus scripts con servicios de internet para extraer información valiosa y automatizar flujos de datos externos.",
+      "icon": "🌐",
+      "order": 4,
+      "units": [
+        {
+          "id": "mod_4_unit_1",
+          "title": "Fundamentos de APIs y Protocolo HTTP",
+          "description": "Comprenderás cómo viaja la información en la web y cómo interactúan los programas entre sí mediante solicitudes HTTP.",
+          "topics": [
+            "¿Qué es una API REST y cómo funciona?",
+            "Conceptos de peticiones HTTP: GET, POST, PUT, DELETE",
+            "Estructura de una petición: URLs, cabeceras (headers) y parámetros",
+            "Interpretación de códigos de estado HTTP (200, 404, 500)",
+            "Análisis de respuestas en formato JSON"
+          ],
+          "estimated_minutes": 40,
+          "difficulty": "intermedio",
+          "content": null,
+          "image": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        },
+        {
+          "id": "mod_4_unit_2",
+          "title": "Consumo de APIs con la Librería Requests",
+          "description": "Aprenderás a escribir código en Python para consultar servicios web externos y procesar la información obtenida.",
+          "topics": [
+            "Instalación y configuración de la librería requests",
+            "Envío de peticiones GET con parámetros de consulta",
+            "Manejo de autenticación básica y API Keys",
+            "Conversión de respuestas HTTP a diccionarios de Python",
+            "Script para consultar el clima actual de cualquier ciudad usando una API pública"
+          ],
+          "estimated_minutes": 50,
+          "difficulty": "intermedio",
+          "content": null,
+          "image": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        },
+        {
+          "id": "mod_4_unit_3",
+          "title": "Introducción a la Extracción de Datos Web (Web Scraping)",
+          "description": "Aprenderás técnicas para extraer información directamente de páginas web que no ofrecen una API oficial.",
+          "topics": [
+            "Conceptos básicos de HTML y estructura del DOM",
+            "Uso de la librería BeautifulSoup para parsear páginas web",
+            "Búsqueda de elementos por etiquetas, clases e IDs",
+            "Buenas prácticas y ética del web scraping (archivo robots.txt)",
+            "Script para extraer y guardar en un CSV los precios de un catálogo en línea"
+          ],
+          "estimated_minutes": 55,
+          "difficulty": "avanzado",
+          "content": null,
+          "image": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        }
+      ]
+    },
+    {
+      "id": "mod_5",
+      "title": "Integración y Automatización de Procesos de Extremo a Extremo",
+      "description": "Consolidarás todo lo aprendido creando scripts autónomos que se ejecutan solos, envían notificaciones y resuelven flujos de trabajo reales.",
+      "icon": "🤖",
+      "order": 5,
+      "units": [
+        {
+          "id": "mod_5_unit_1",
+          "title": "Automatización de Notificaciones y Alertas",
+          "description": "Aprenderás a hacer que tus scripts se comuniquen contigo enviando correos electrónicos o mensajes instantáneos ante eventos importantes.",
+          "topics": [
+            "Envío de correos electrónicos con formato HTML usando smtplib",
+            "Configuración segura de contraseñas de aplicación",
+            "Integración con webhooks de Discord o Slack para alertas en tiempo real",
+            "Formateo dinámico de mensajes de notificación",
+            "Script que monitorea el espacio en disco y envía una alerta si supera el límite"
+          ],
+          "estimated_minutes": 45,
+          "difficulty": "intermedio",
+          "content": null,
+          "image": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        },
+        {
+          "id": "mod_5_unit_2",
+          "title": "Planificación y Ejecución Desatendida de Scripts",
+          "description": "Aprenderás a programar tus scripts para que se ejecuten de forma periódica y autónoma sin intervención manual.",
+          "topics": [
+            "Uso de variables de entorno para proteger credenciales (.env)",
+            "Programación de tareas con la librería schedule de Python",
+            "Configuración del Programador de Tareas de Windows y Cron en Linux",
+            "Creación de archivos de registro (logs) con el módulo logging",
+            "Configuración de un script de mantenimiento diario totalmente desatendido"
+          ],
+          "estimated_minutes": 50,
+          "difficulty": "avanzado",
+          "content": null,
+          "image": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        },
+        {
+          "id": "mod_5_unit_3",
+          "title": "Proyecto Final: El Súper Automatizador de Tareas",
+          "description": "Diseñarás, programarás y desplegarás un sistema completo que integre APIs, manipulación de archivos, control de versiones y notificaciones.",
+          "topics": [
+            "Definición de requerimientos y arquitectura del proyecto final",
+            "Integración de flujos: Descarga de API -> Procesamiento local -> Guardado en CSV",
+            "Implementación de control de errores global y sistema de logs",
+            "Empaquetado y subida del proyecto final documentado a GitHub",
+            "Estrategias para seguir aprendiendo y escalando tus automatizaciones"
+          ],
+          "estimated_minutes": 60,
+          "difficulty": "avanzado",
+          "content": null,
+          "image": null,
+          "quiz": null,
+          "completed": false,
+          "score": null
+        }
+      ]
+    }
+  ],
+  "id": "5097008d-1a2a-4014-8fe9-0dbb7e0ec888"
+}

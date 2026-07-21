@@ -1,0 +1,25 @@
+{
+  "student_id": "7abaa74a-1667-41f6-bda2-7172c8eb4c76",
+  "name": "Santiago",
+  "level": "avanzado",
+  "goal": "fullstack",
+  "language": "Python",
+  "current_course_id": "f29d8f2e-1a80-4d8c-9972-804a3f5a209d",
+  "xp": 180,
+  "badges": [
+    "primer_paso"
+  ],
+  "completed_units": [
+    "mod_1_unit_1"
+  ],
+  "quiz_scores": {
+    "mod_1_unit_1": {
+      "score": 3,
+      "total": 5,
+      "pct": 60,
+      "date": "2026-07-21T04:42:17.979449"
+    }
+  },
+  "created_at": "2026-07-21T04:17:56.739954",
+  "last_active": "2026-07-21T04:46:11.256257"
+}
