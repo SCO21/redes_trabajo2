@@ -247,12 +247,20 @@ def load_sample(sample_name):
     with open(path, encoding="utf-8") as f:
         course = json.load(f)
 
-    # Generar un ID único para esta sesión del estudiante
-    course["id"] = str(uuid.uuid4())
+    # Obtener el student_id y generar un ID de curso determinista para este estudiante y demo
+    student_id = get_or_create_student_id(session)
+    course_id = str(uuid.uuid5(uuid.NAMESPACE_DNS, f"{student_id}_{sample_name}"))
+    course["id"] = course_id
+
+    # Asegurar que los IDs de las unidades sean únicos en esta carga del curso
+    for mod in course.get("modules", []):
+        for unit in mod.get("units", []):
+            raw_id = unit.get("id", "unit")
+            unit["id"] = f"{course_id}_{raw_id}"
+
     save_course(course)
 
-    student_id = get_or_create_student_id(session)
-    tracker    = ProgressTracker(student_id)
+    tracker = ProgressTracker(student_id)
     tracker.update_profile(
         name=tracker.data.get("name", "Estudiante"),
         level=course.get("level", "principiante"),
