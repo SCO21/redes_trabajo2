@@ -127,7 +127,15 @@ Retorna EXACTAMENTE este JSON (sin texto extra):
 }}"""
 
         data = self.llm.generate_json(prompt)
-        data["id"] = str(uuid.uuid4())
+        course_id = str(uuid.uuid4())
+        data["id"] = course_id
+
+        # Asegurar que los IDs de las unidades sean únicos e incluyan el ID del curso
+        for mod in data.get("modules", []):
+            for unit in mod.get("units", []):
+                raw_id = unit.get("id", "unit")
+                unit["id"] = f"{course_id}_{raw_id}"
+
         return data
 
     # ── 3. Contenido de unidad ───────────────────────────────
